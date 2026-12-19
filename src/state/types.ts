@@ -45,3 +45,78 @@ export interface TriageResult {
   safe: SafeIssue[];
   needsYou: NeedsYouItem[];
 }
+
+/** The six numbered steps of one issue job, in order. */
+export const JOB_STEP_NAMES = [
+  "claim",
+  "branch",
+  "fix",
+  "test",
+  "publish",
+  "pull-request",
+] as const;
+
+export type JobStepName = (typeof JOB_STEP_NAMES)[number];
+export const TOTAL_JOB_STEPS = JOB_STEP_NAMES.length;
+
+export type StepStatus =
+  | "pending"
+  | "in_progress"
+  | "done"
+  | "skipped"
+  | "failed";
+
+export interface StepRecord {
+  name: JobStepName;
+  status: StepStatus;
+  attempts: number;
+  startedAt?: string;
+  finishedAt?: string;
+  error?: string;
+  data?: Record<string, unknown>;
+}
+
+export type JobStatus =
+  | "queued"
+  | "in_progress"
+  | "done"
+  | "failed"
+  | "discarded"
+  | "needs_you";
+
+export interface JobState {
+  version: 1;
+  issueKey: string;
+  branch: string;
+  status: JobStatus;
+  /** Number of the next step to run (1..6), or 7 once every step is finished. */
+  currentStep: number;
+  /** Failed attempts at this job, capped by MAX_ATTEMPTS_PER_ISSUE. */
+  attempts: number;
+  steps: StepRecord[];
+  reason?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export type RunStage =
+  | "scout"
+  | "triage"
+  | "fixer"
+  | "gatekeeper"
+  | "reporter"
+  | "done";
+
+export interface RunState {
+  version: 1;
+  night: string;
+  dryRun: boolean;
+  stage: RunStage;
+  startedAt: string;
+  updatedAt: string;
+  queue: SonarIssue[];
+  safeIssueKeys: string[];
+  needsYou: NeedsYouItem[];
+  jobKeys: string[];
+  heartbeat?: string;
+}
