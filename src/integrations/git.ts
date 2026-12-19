@@ -173,6 +173,10 @@ export interface EnsureBranchResult {
 }
 
 /** Thin, idempotent git wrapper. Never force-pushes and never touches the base branch. */
+function comparePaths(a: string, b: string): number {
+  return a.localeCompare(b, "en");
+}
+
 export class Git {
   private readonly env: NodeJS.ProcessEnv;
   private readonly run: RunCommand;
@@ -309,7 +313,7 @@ export class Git {
         if (file.length > 0) files.add(file);
       }
     }
-    return [...files].sort();
+    return [...files].sort(comparePaths);
   }
 
   async commitAll(
@@ -351,7 +355,7 @@ export class Git {
       .split("\n")
       .map((line) => line.trim())
       .filter((line) => line.length > 0)
-      .sort();
+      .sort(comparePaths);
   }
 
   /** Throw away uncommitted changes in the crew's clone. */
