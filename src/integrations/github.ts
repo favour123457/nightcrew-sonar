@@ -44,8 +44,12 @@ export function parseGitHubRepo(repoUrl: string): GitHubRepo {
       );
     }
   }
+  let pathEnd = pathPart.length;
+  while (pathEnd > 0 && pathPart[pathEnd - 1] === "/") {
+    pathEnd -= 1;
+  }
   const segments = pathPart
-    .replace(/\/+$/, "")
+    .slice(0, pathEnd)
     .replace(/\.git$/i, "")
     .split("/")
     .filter((segment) => segment.length > 0);
