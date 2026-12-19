@@ -1,4 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 
 export type GateMode = "pr" | "branch";
 
@@ -122,7 +123,10 @@ function validateUrlLike(key: string, value: string): void {
   }
 }
 
-export function loadConfig(env: NodeJS.ProcessEnv = process.env): CrewConfig {
+export function loadConfig(
+  env: NodeJS.ProcessEnv = process.env,
+  baseDir: string = process.cwd(),
+): CrewConfig {
   const missing = REQUIRED_KEYS.filter(
     (key) => env[key] === undefined || env[key]?.trim().length === 0,
   );
@@ -158,6 +162,17 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): CrewConfig {
   ).replace(/\/+$/, "");
   validateUrlLike("GITHUB_API_URL", githubApiUrl);
 
+  const absPath = (value: string): string => resolve(baseDir, value);
+  const rawTirionBin = readString(env, "TIRION_BIN", "tirion");
+  // A bare command name stays on PATH; anything with a path separator or a
+  // leading dot is resolved once here so it never depends on a child cwd.
+  const tirionBin =
+    rawTirionBin.includes("/") ||
+    rawTirionBin.includes("\\") ||
+    rawTirionBin.startsWith(".")
+      ? absPath(rawTirionBin)
+      : rawTirionBin;
+
   return {
     targetRepoUrl,
     targetBaseBranch: readString(env, "TARGET_BASE_BRANCH", "main"),
@@ -175,7 +190,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): CrewConfig {
     maxAttemptsPerIssue: Math.floor(
       readNumber(env, "MAX_ATTEMPTS_PER_ISSUE", 3, 1),
     ),
-    tirionBin: readString(env, "TIRION_BIN", "tirion"),
+    tirionBin,
     tirionAccess: readString(env, "TIRION_ACCESS", "workspace"),
     tirionPermissionMode: readString(
       env,
@@ -196,8 +211,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): CrewConfig {
       600_000,
       1000,
     ),
-    cloneDir: readString(env, "CREW_CLONE_DIR", "var/clones/target"),
-    runsDir: readString(env, "RUNS_DIR", "runs"),
+    cloneDir: absPath(readString(env, "CREW_CLONE_DIR", "var/clones/target")),
+    runsDir: absPath(readString(env, "RUNS_DIR", "runs")),
   };
 }
 

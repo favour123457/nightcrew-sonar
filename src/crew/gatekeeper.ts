@@ -11,6 +11,7 @@ import { assertSafeJobBranch, Git, runShellCommand } from "../integrations/git.j
 import type { QualityGateCondition, QualityGateResult } from "../integrations/sonar.js";
 import { JobStoppedError, type StepHandler } from "../state/steps.js";
 import type { JobState, SafeIssue } from "../state/types.js";
+import { requireAbsoluteCloneDir } from "./fixer.js";
 
 export interface GatekeeperGitHub {
   findOpenPullRequest(head: string): Promise<PullRequest | undefined>;
@@ -96,7 +97,9 @@ export function createGatekeeperHandlers(options: GatekeeperOptions): {
   "pull-request": StepHandler;
 } {
   const { config, logger, git, sonar } = options;
-  const cloneDir = options.cloneDir ?? config.cloneDir;
+  // Absolute from config; reject a relative override instead of resolving it
+  // against whatever cwd a later child command happens to run in.
+  const cloneDir = requireAbsoluteCloneDir(options.cloneDir ?? config.cloneDir);
   const dryRun = options.dryRun === true;
   let githubClient: GatekeeperGitHub | undefined = options.github;
   const getGitHub = (): GatekeeperGitHub => {

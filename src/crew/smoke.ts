@@ -8,6 +8,7 @@ import { runScout } from "./scout.js";
 import { triageIssues } from "./triage.js";
 import {
   cleanupLocalBranch,
+  requireAbsoluteCloneDir,
   runFixer,
   type TirionRunner,
 } from "./fixer.js";
@@ -50,16 +51,40 @@ export interface SmokeOptions {
  * One-issue live check: Scout -> Triage -> Fixer, never push, never PR.
  * The fix is committed on a local night-crew branch so you can inspect it.
  */
+/**
+ * Smoke must never push or delete anything on the remote. Wrap the git client
+ * so an accidental push/remote-delete throws instead of reaching origin.
+ */
+export function guardSmokeGit(git: Git): Git {
+  const forbidden = new Set<PropertyKey>(["pushBranch", "deleteRemoteBranch"]);
+  return new Proxy(git, {
+    get(target, prop, receiver) {
+      if (forbidden.has(prop)) {
+        return async (): Promise<never> => {
+          throw new SmokeError(
+            `smoke must never call git.${String(prop)}; it only commits locally and never pushes`,
+          );
+        };
+      }
+      const value = Reflect.get(target, prop, receiver) as unknown;
+      return typeof value === "function"
+        ? (value as (...args: unknown[]) => unknown).bind(target)
+        : value;
+    },
+  });
+}
+
 export async function runSmoke(options: SmokeOptions): Promise<SmokeResult> {
   const { logger, config } = options;
-  const cloneDir = options.cloneDir ?? config.cloneDir;
-  const git = options.git ?? new Git({ env: { ...process.env } });
+  const rawGit = options.git ?? new Git({ env: { ...process.env } });
+  const git = guardSmokeGit(rawGit);
   logger.log(
     "Crew",
     `smoke: one issue against ${config.sonarProjectKey}, no push`,
   );
 
   try {
+    const cloneDir = requireAbsoluteCloneDir(options.cloneDir ?? config.cloneDir);
     const sonar = options.sonar ?? new SonarClient({
       hostUrl: config.sonarHostUrl,
       token: config.sonarToken,

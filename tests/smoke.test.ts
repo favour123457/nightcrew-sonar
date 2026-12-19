@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import type { CrewConfig } from "../src/config.js";
 import { runCommand } from "../src/integrations/git.js";
 import { createTirionRunner } from "../src/crew/fixer.js";
-import { runSmoke } from "../src/crew/smoke.js";
+import { guardSmokeGit, runSmoke } from "../src/crew/smoke.js";
 import type { SonarIssue } from "../src/state/types.js";
 import { memoryLogger } from "./helpers/memory-logger.js";
 import { createFakeRemoteGit } from "./helpers/fake-remote.js";
@@ -237,6 +237,44 @@ describe("runSmoke", () => {
     expect(
       logger.lines.some((line) => line.startsWith("[Crew] smoke failed:")),
     ).toBe(true);
+  });
+
+  it("fails cleanly when the clone directory is relative", async () => {
+    const dir = tempDir();
+    const origin = await makeOrigin(dir);
+    const config = {
+      ...makeConfig(dir, origin, writeFakeTirion(dir, "ok")),
+      cloneDir: "var/clones/target",
+    };
+    const logger = memoryLogger();
+    const { git: gitClient, remote } = createFakeRemoteGit(GIT_ENV);
+
+    const result = await runSmoke({
+      logger,
+      config,
+      git: gitClient,
+      sonar: { fetchOpenIssues: async () => [safeSonarIssue()] },
+    });
+
+    expect(result.outcome).toBe("failed");
+    expect(result.reason).toMatch(/absolute path/);
+    expect(result.reason).toContain("var/clones/target");
+    expect(remote.pushed).toEqual([]);
+  });
+
+  it("smoke git wrapper refuses any push or remote branch delete", async () => {
+    const dir = tempDir();
+    await makeOrigin(dir);
+    const { git: realGit, remote } = createFakeRemoteGit(GIT_ENV);
+    const guarded = guardSmokeGit(realGit);
+    const clone = join(dir, "clone");
+    await expect(
+      guarded.pushBranch(clone, "night-crew/AX-1", "main"),
+    ).rejects.toThrow(/must never call git\.pushBranch/);
+    await expect(
+      guarded.deleteRemoteBranch(clone, "night-crew/AX-1", "main"),
+    ).rejects.toThrow(/must never call git\.deleteRemoteBranch/);
+    expect(remote.pushed).toEqual([]);
   });
 
   it("smoke runner reads the fake tirion summary from --output-last-message", async () => {

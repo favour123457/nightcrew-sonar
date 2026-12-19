@@ -65,12 +65,12 @@ Copy `.env.example` to `.env` and fill it in. Values already present in the envi
 | `RUN_HOURS` | no | `6.5` | Deadline for `--night` loops, measured from the run's start. |
 | `POLL_MINUTES` | no | `15` | Sleep between cycles in `--night` mode. |
 | `MAX_ATTEMPTS_PER_ISSUE` | no | `3` | Failed attempts per issue before it is left for a human. |
-| `TIRION_BIN` | no | `tirion` | Headless Tirion executable. |
+| `TIRION_BIN` | no | `tirion` | Headless Tirion executable. Bare names stay on `PATH`; a path (`./bin/tirion`) is resolved to an absolute path once at load. |
 | `TIRION_ACCESS` | no | `workspace` | `--access` passed to Tirion. |
 | `TIRION_PERMISSION_MODE` | no | `auto-approve-ask` | `--prompt-permission-mode` passed to Tirion. |
 | `TIRION_TIMEOUT_MS` | no | `900000` | Timeout for one Tirion run. |
-| `CREW_CLONE_DIR` | no | `var/clones/target` | Local clone of the target repository (gitignored). |
-| `RUNS_DIR` | no | `runs` | State, logs, reports and verdict memory (gitignored). |
+| `CREW_CLONE_DIR` | no | `var/clones/target` | Local clone of the target repository (gitignored). Resolved once to an absolute path from the project root and passed as-is to git and to tirion's `-C`. |
+| `RUNS_DIR` | no | `runs` | State, logs, reports and verdict memory (gitignored). Resolved once to an absolute path from the project root. |
 
 ## Usage
 

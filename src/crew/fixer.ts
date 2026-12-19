@@ -5,10 +5,10 @@ import {
   type Sandbox,
 } from "@future-agi/omega-core";
 import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, isAbsolute, join, resolve } from "node:path";
 import type { CrewConfig } from "../config.js";
 import type { Logger } from "../logger.js";
-import { Git, assertSafeJobBranch } from "../integrations/git.js";
+import { Git, assertSafeJobBranch, runCommand } from "../integrations/git.js";
 import { JobStoppedError, type StepHandler } from "../state/steps.js";
 import type { JobState, SafeIssue } from "../state/types.js";
 import { isDependencyOrConfigFile, MAX_FIX_FILES, normalizeRepoPath } from "./triage.js";
@@ -17,6 +17,8 @@ import { buildFixPrompt } from "./fixer-prompt.js";
 export interface TirionRunInput {
   prompt: string;
   cloneDir: string;
+  /** Expected checked-out branch; verified before tirion starts. */
+  branch?: string;
 }
 
 export interface TirionRunResult {
@@ -41,34 +43,129 @@ export interface TirionRunnerOptions {
 }
 
 /**
+ * The clone directory must already be absolute (loadConfig resolves
+ * CREW_CLONE_DIR once from the project root); reject anything else with a
+ * message naming the bad value instead of letting tirion fail on a relative
+ * `--cd` resolved against whatever cwd the child happens to run in.
+ */
+export function requireAbsoluteCloneDir(cloneDir: string): string {
+  if (cloneDir.length === 0 || !isAbsolute(cloneDir)) {
+    throw new Error(
+      `Clone directory must be an absolute path, got "${cloneDir}". loadConfig resolves CREW_CLONE_DIR (path.resolve from the project root); pass config.cloneDir or an absolute override.`,
+    );
+  }
+  return resolve(cloneDir);
+}
+
+/**
+ * Verify the clone exists, is a git repository (has .git) and, when a branch
+ * is given, that it is checked out. Throws a clear error naming the path so a
+ * missing clone is caught before tirion ever starts.
+ */
+export async function assertCloneReady(
+  cloneDir: string,
+  branch?: string,
+): Promise<string> {
+  const absClone = requireAbsoluteCloneDir(cloneDir);
+  const dotGit = join(absClone, ".git");
+  if (!existsSync(dotGit)) {
+    throw new Error(
+      `Clone directory ${absClone} does not exist or is not a git repository (missing ${dotGit}). Run the clone/branch step first or fix CREW_CLONE_DIR.`,
+    );
+  }
+  if (branch !== undefined) {
+    const head = await runCommand(
+      "git",
+      ["-C", absClone, "rev-parse", "--abbrev-ref", "HEAD"],
+      { env: { ...process.env, GIT_TERMINAL_PROMPT: "0" } },
+    );
+    const current = head.stdout.trim();
+    if (head.exitCode !== 0 || current !== branch) {
+      throw new Error(
+        `Clone directory ${absClone} is on branch "${current || "(unknown)"}" but expected "${branch}". Run the branch step first or fix CREW_CLONE_DIR.`,
+      );
+    }
+  }
+  return absClone;
+}
+
+/**
+ * Make sure the clone and its branch exist before the Fixer acts: clone when
+ * the directory is missing, then check out the branch, then verify what is
+ * actually checked out. Returns the absolute clone path on success.
+ */
+export async function ensureCloneAndBranch(
+  git: Git,
+  cloneDir: string,
+  branch: string,
+  config: CrewConfig,
+  logger: Logger,
+): Promise<string> {
+  const absClone = requireAbsoluteCloneDir(cloneDir);
+  const dotGit = join(absClone, ".git");
+  if (!existsSync(dotGit)) {
+    logger.log(
+      "Fixer",
+      `${absClone} is missing or not a git repository; running the clone step first`,
+    );
+    try {
+      await git.ensureClone(config.targetRepoUrl, absClone, config.targetBaseBranch);
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      throw new Error(
+        `Clone directory ${absClone} is missing or not a git repository (missing ${dotGit}) and cloning failed: ${detail}`,
+      );
+    }
+    if (!existsSync(dotGit)) {
+      throw new Error(
+        `Clone directory ${absClone} is missing or not a git repository (missing ${dotGit}) even after cloning. Check CREW_CLONE_DIR and TARGET_REPO_URL.`,
+      );
+    }
+  }
+  await git.ensureBranch(absClone, branch, config.targetBaseBranch);
+  const current = await git.currentBranch(absClone);
+  if (current !== branch) {
+    throw new Error(
+      `Clone directory ${absClone} is on branch "${current}" but expected "${branch}" after checking out. Check CREW_CLONE_DIR and TARGET_BASE_BRANCH.`,
+    );
+  }
+  return absClone;
+}
+
+/**
  * Real headless tirion invocation, using only flags that exist (checked against
  * `tirion --help`): -C, --access, --prompt-permission-mode, --format
- * result-json, --output-last-message, --timeout, --prompt.
+ * result-json, --output-last-message, --timeout, --prompt. The clone is
+ * verified first and only absolute paths reach git and tirion; the child runs
+ * with cwd set to the clone so nothing depends on our own working directory.
  */
 export function createTirionRunner(
   options: TirionRunnerOptions,
 ): TirionRunner {
   const { config } = options;
-  const lastMessagePath = join(config.runsDir, "last-message.txt");
-  const baseArgs = [
-    "-C",
-    config.cloneDir,
-    "--access",
-    config.tirionAccess,
-    "--prompt-permission-mode",
-    config.tirionPermissionMode,
-    "--format",
-    "result-json",
-    "--output-last-message",
-    lastMessagePath,
-    "--timeout",
-    String(Math.max(1, Math.ceil(config.tirionTimeoutMs / 1000))),
-    "--prompt",
-  ];
+  const runsDir = resolve(config.runsDir);
+  const lastMessagePath = join(runsDir, "last-message.txt");
   const runner = options.runner ?? new CommandSubagentRunner({ defaultTimeoutMs: config.tirionTimeoutMs });
   return {
     async run(input: TirionRunInput): Promise<TirionRunResult> {
-      mkdirSync(config.runsDir, { recursive: true });
+      const cloneDir = await assertCloneReady(input.cloneDir, input.branch);
+      const args = [
+        "-C",
+        cloneDir,
+        "--access",
+        config.tirionAccess,
+        "--prompt-permission-mode",
+        config.tirionPermissionMode,
+        "--format",
+        "result-json",
+        "--output-last-message",
+        lastMessagePath,
+        "--timeout",
+        String(Math.max(1, Math.ceil(config.tirionTimeoutMs / 1000))),
+        "--prompt",
+        input.prompt,
+      ];
+      mkdirSync(runsDir, { recursive: true });
       mkdirSync(dirname(lastMessagePath), { recursive: true });
       rmSync(lastMessagePath, { force: true });
       const profile = createShellSubagentProfile({
@@ -76,16 +173,16 @@ export function createTirionRunner(
         name: "Tirion Fixer",
         runtime: "code-agent",
         command: config.tirionBin,
-        args: [...baseArgs, input.prompt],
+        args,
         timeoutMs: config.tirionTimeoutMs,
         metadata: { role: "Fixer" },
       });
       const sandbox =
         options.defaultSandbox ??
-        options.sandboxFactory?.(input.cloneDir, config.tirionTimeoutMs) ??
+        options.sandboxFactory?.(cloneDir, config.tirionTimeoutMs) ??
         new LocalSandbox({
           mode: "local",
-          root: input.cloneDir,
+          root: cloneDir,
           timeoutMs: config.tirionTimeoutMs,
           env: { CI: "1" },
         });
@@ -93,6 +190,7 @@ export function createTirionRunner(
         task: input.prompt,
         profile,
         sandbox,
+        cwd: cloneDir,
         stdin: "",
         timeoutMs: config.tirionTimeoutMs,
         metadata: { role: "Fixer" },
@@ -186,13 +284,19 @@ export async function runFixer(
 ): Promise<FixOutcome> {
   const { logger, git, tirion, config } = options;
   assertSafeJobBranch(branch, config.targetBaseBranch);
-  await git.ensureBranch(cloneDir, branch, config.targetBaseBranch);
+  const absClone = await ensureCloneAndBranch(
+    git,
+    cloneDir,
+    branch,
+    config,
+    logger,
+  );
 
-  const ahead = await git.commitsAheadOfBase(cloneDir, config.targetBaseBranch);
+  const ahead = await git.commitsAheadOfBase(absClone, config.targetBaseBranch);
   if (ahead > 0) {
-    const commit = await git.headSha(cloneDir);
+    const commit = await git.headSha(absClone);
     const files = await git.changedFilesAgainstBase(
-      cloneDir,
+      absClone,
       config.targetBaseBranch,
     );
     logger.log(
@@ -207,7 +311,7 @@ export async function runFixer(
       reusedCommit: true,
     };
   }
-  await git.resetWorktree(cloneDir);
+  await git.resetWorktree(absClone);
 
   const prompt = buildFixPrompt({
     issue,
@@ -216,7 +320,7 @@ export async function runFixer(
     maxFiles: MAX_FIX_FILES,
   });
   logger.log("Fixer", `${issue.key}: calling tirion headless on ${branch}`);
-  const result = await tirion.run({ prompt, cloneDir });
+  const result = await tirion.run({ prompt, cloneDir: absClone, branch });
   if (result.timedOut) {
     throw new Error(`tirion timed out after ${config.tirionTimeoutMs} ms`);
   }
@@ -231,16 +335,16 @@ export async function runFixer(
     `${issue.key}: tirion finished in ${Math.round(result.durationMs / 1000)}s (exit 0)`,
   );
 
-  const files = (await git.changedFiles(cloneDir)).map(normalizeRepoPath);
+  const files = (await git.changedFiles(absClone)).map(normalizeRepoPath);
   if (files.length === 0) {
     throw new Error("tirion produced no file changes");
   }
   const violation = validateChangedFiles(files, issue.key);
   if (violation) {
-    await git.resetWorktree(cloneDir);
+    await git.resetWorktree(absClone);
     throw new JobStoppedError("discarded", violation, { files });
   }
-  const commit = await git.commitAll(cloneDir, files, commitMessageForIssue(issue));
+  const commit = await git.commitAll(absClone, files, commitMessageForIssue(issue));
   logger.log(
     "Fixer",
     `${issue.key}: committed ${commit.slice(0, 12)} touching ${files.join(", ")}`,
@@ -265,7 +369,8 @@ export function createFixerHandlers(options: FixerHandlerOptions): {
   fix: StepHandler;
 } {
   const { config, git } = options;
-  const cloneDir = options.cloneDir ?? config.cloneDir;
+  // Resolved once here; every git call and tirion's -C below get this value.
+  const cloneDir = requireAbsoluteCloneDir(options.cloneDir ?? config.cloneDir);
   const requireIssue = (job: JobState): SafeIssue => {
     if (!job.issue) {
       throw new Error(`Job ${job.issueKey} has no saved issue snapshot`);

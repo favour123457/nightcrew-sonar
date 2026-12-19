@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   collectSecrets,
@@ -47,8 +48,11 @@ describe("loadConfig", () => {
     expect(config.pollMinutes).toBe(15);
     expect(config.maxAttemptsPerIssue).toBe(3);
     expect(config.tirionBin).toBe("tirion");
-    expect(config.cloneDir).toBe("var/clones/target");
-    expect(config.runsDir).toBe("runs");
+    expect(config.cloneDir).toBe(resolve("var/clones/target"));
+    expect(config.runsDir).toBe(resolve("runs"));
+    expect(config.cloneDir.startsWith("/") || /^[A-Za-z]:\\/.test(config.cloneDir)).toBe(
+      true,
+    );
     expect(config.githubApiUrl).toBe("https://api.github.com");
     expect(config.sonarAnalysisTimeoutMs).toBe(600_000);
     expect(config.sonarPollIntervalMs).toBe(15_000);
@@ -81,6 +85,32 @@ describe("loadConfig", () => {
     expect(config.sonarAnalysisTimeoutMs).toBe(120_000);
     expect(config.sonarPollIntervalMs).toBe(2500);
     expect(config.targetTestTimeoutMs).toBe(90_000);
+  });
+
+  it("resolves relative clone, runs and tirion paths against the project root", () => {
+    const root = resolve("/tmp/night-crew-project");
+    const config = loadConfig(
+      {
+        ...BASE_ENV,
+        CREW_CLONE_DIR: "var/clones/target",
+        RUNS_DIR: "runs",
+        TIRION_BIN: "./bin/tirion",
+      },
+      root,
+    );
+    expect(config.cloneDir).toBe(resolve(root, "var/clones/target"));
+    expect(config.runsDir).toBe(resolve(root, "runs"));
+    expect(config.tirionBin).toBe(resolve(root, "bin/tirion"));
+  });
+
+  it("keeps an absolute CREW_CLONE_DIR as given and bare tirion on PATH", () => {
+    const absolute = resolve("/tmp/night-crew-abs/clone");
+    const config = loadConfig(
+      { ...BASE_ENV, CREW_CLONE_DIR: absolute, TIRION_BIN: "tirion" },
+      resolve("/tmp/other-root"),
+    );
+    expect(config.cloneDir).toBe(absolute);
+    expect(config.tirionBin).toBe("tirion");
   });
 
   it("lists every missing required variable", () => {

@@ -1,4 +1,5 @@
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -375,7 +376,8 @@ describe("createTirionRunner", () => {
       `writeFileSync(${JSON.stringify(argvPath)}, JSON.stringify(args));`,
     );
     const config = makeConfig(dir, origin, fake);
-    mkdirSync(config.cloneDir, { recursive: true });
+    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
+    await gitClient.ensureClone(config.targetRepoUrl, config.cloneDir, "main");
     const logger = memoryLogger();
     const runner = createTirionRunner({ config });
     const result = await runner.run({
@@ -398,6 +400,14 @@ describe("createTirionRunner", () => {
     expect(argv).toContain("--prompt");
     expect(argv[argv.length - 1]).toBe("fix AX-1 please");
     expect(logger.lines).toEqual([]);
+    // --cd and --output-last-message must be absolute: tirion's own cwd is the
+    // clone (set explicitly), and nothing may depend on our process cwd.
+    const cdIndex = argv.indexOf("-C");
+    expect(cdIndex).toBeGreaterThanOrEqual(0);
+    expect(argv[cdIndex + 1]).toBe(config.cloneDir);
+    const outIndex = argv.indexOf("--output-last-message");
+    expect(outIndex).toBeGreaterThanOrEqual(0);
+    expect(argv[outIndex + 1]).toBe(join(config.runsDir, "last-message.txt"));
   });
 
   it("returns the non-zero exit code and stderr from tirion", async () => {
@@ -405,7 +415,8 @@ describe("createTirionRunner", () => {
     const origin = await makeOrigin(dir);
     const fake = writeFakeTirion(dir, "fail");
     const config = makeConfig(dir, origin, fake);
-    mkdirSync(config.cloneDir, { recursive: true });
+    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
+    await gitClient.ensureClone(config.targetRepoUrl, config.cloneDir, "main");
     const runner = createTirionRunner({ config });
     const result = await runner.run({
       prompt: "fix AX-1",
@@ -414,6 +425,54 @@ describe("createTirionRunner", () => {
     expect(result.exitCode).toBe(3);
     expect(result.status).toBe("failed");
     expect(result.stderr).toContain("fake tirion failure");
+  });
+
+  it("refuses a relative clone directory without running tirion", async () => {
+    const dir = tempDir();
+    const origin = await makeOrigin(dir);
+    const argvPath = join(dir, "argv.json");
+    const fake = writeFakeTirion(
+      dir,
+      "argv",
+      `writeFileSync(${JSON.stringify(argvPath)}, JSON.stringify(args));`,
+    );
+    const config = makeConfig(dir, origin, fake);
+    const runner = createTirionRunner({ config });
+    await expect(
+      runner.run({ prompt: "fix AX-1", cloneDir: "var/clones/target" }),
+    ).rejects.toThrow(/absolute path[\s\S]*var\/clones\/target/);
+    expect(existsSync(argvPath)).toBe(false);
+  });
+
+  it("refuses a missing clone directory, naming the path", async () => {
+    const dir = tempDir();
+    const origin = await makeOrigin(dir);
+    const fake = writeFakeTirion(dir, "ok");
+    const config = makeConfig(dir, origin, fake);
+    const missing = join(dir, "does-not-exist");
+    const runner = createTirionRunner({ config });
+    const escaped = missing.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    await expect(
+      runner.run({ prompt: "fix AX-1", cloneDir: missing }),
+    ).rejects.toThrow(new RegExp(`${escaped}.*not a git repository`));
+  });
+
+  it("refuses a clone whose expected branch is not checked out", async () => {
+    const dir = tempDir();
+    const origin = await makeOrigin(dir);
+    const fake = writeFakeTirion(dir, "ok");
+    const config = makeConfig(dir, origin, fake);
+    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
+    await gitClient.ensureClone(config.targetRepoUrl, config.cloneDir, "main");
+    const runner = createTirionRunner({ config });
+    const escaped = config.cloneDir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    await expect(
+      runner.run({ prompt: "fix AX-1", cloneDir: config.cloneDir, branch: "night-crew/ax-1" }),
+    ).rejects.toThrow(
+      new RegExp(
+        `${escaped}.*on branch "main" but expected "night-crew/ax-1"`,
+      ),
+    );
   });
 });
 
@@ -579,6 +638,76 @@ describe("runFixer", () => {
     expect(second.reusedCommit).toBe(true);
     expect(second.commit).toBe(first.commit);
     expect(second.files).toEqual(first.files);
+  });
+
+  it("rejects a relative clone directory in runFixer", async () => {
+    const dir = tempDir();
+    const origin = await makeOrigin(dir);
+    const config = makeConfig(dir, origin, writeFakeTirion(dir, "ok"));
+    const logger = memoryLogger();
+    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
+    await expect(
+      runFixer("var/clones/target", makeIssue(), "night-crew/ax-1", {
+        logger,
+        git: gitClient,
+        tirion: createTirionRunner({ config }),
+        config,
+      }),
+    ).rejects.toThrow(/absolute path[\s\S]*var\/clones\/target/);
+  });
+
+  it("runs the clone step first when the clone directory is missing", async () => {
+    const dir = tempDir();
+    const origin = await makeOrigin(dir);
+    const config = makeConfig(dir, origin, writeFakeTirion(dir, "ok"));
+    const logger = memoryLogger();
+    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
+    expect(existsSync(join(config.cloneDir, ".git"))).toBe(false);
+    const outcome = await runFixer(
+      config.cloneDir,
+      makeIssue(),
+      "night-crew/ax-1",
+      {
+        logger,
+        git: gitClient,
+        tirion: createTirionRunner({ config }),
+        config,
+      },
+    );
+    expect(outcome.reusedCommit).toBe(false);
+    expect(outcome.files).toContain("src/app.js");
+    expect(existsSync(join(config.cloneDir, ".git"))).toBe(true);
+    expect(await gitClient.currentBranch(config.cloneDir)).toBe(
+      "night-crew/ax-1",
+    );
+    expect(
+      logger.lines.some((line) =>
+        line.includes("running the clone step first"),
+      ),
+    ).toBe(true);
+  });
+
+  it("fails clearly naming the clone path when missing and cloning fails", async () => {
+    const dir = tempDir();
+    const origin = await makeOrigin(dir);
+    const badConfig = {
+      ...makeConfig(dir, origin, writeFakeTirion(dir, "ok")),
+      targetRepoUrl: join(dir, "no-such-origin"),
+    };
+    const missing = join(dir, "missing-clone");
+    const logger = memoryLogger();
+    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
+    const escaped = missing.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    await expect(
+      runFixer(missing, makeIssue(), "night-crew/ax-1", {
+        logger,
+        git: gitClient,
+        tirion: createTirionRunner({ config: badConfig }),
+        config: badConfig,
+      }),
+    ).rejects.toThrow(
+      new RegExp(`${escaped}.*missing or not a git repository`),
+    );
   });
 });
 
