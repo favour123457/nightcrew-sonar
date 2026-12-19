@@ -5,6 +5,7 @@ import {
   TOTAL_JOB_STEPS,
   type JobState,
   type JobStepName,
+  type SafeIssue,
   type StepRecord,
 } from "./types.js";
 
@@ -13,6 +14,29 @@ export class SimulatedCrash extends Error {
   constructor(message = "simulated crash") {
     super(message);
     this.name = "SimulatedCrash";
+  }
+}
+
+/**
+ * Thrown by a step handler to stop the job cleanly: the step is recorded as
+ * done with an outcome, the remaining steps are skipped and the job becomes
+ * `discarded` or `needs_you` (both terminal, never retried).
+ */
+export class JobStoppedError extends Error {
+  readonly status: "discarded" | "needs_you";
+  readonly reason: string;
+  readonly data?: Record<string, unknown>;
+
+  constructor(
+    status: "discarded" | "needs_you",
+    reason: string,
+    data?: Record<string, unknown>,
+  ) {
+    super(reason);
+    this.name = "JobStoppedError";
+    this.status = status;
+    this.reason = reason;
+    if (data) this.data = data;
   }
 }
 
@@ -38,11 +62,13 @@ export function createJob(
   issueKey: string,
   now: Date = new Date(),
   branch: string = branchNameForIssue(issueKey),
+  issue?: SafeIssue,
 ): JobState {
   const timestamp = now.toISOString();
   return {
     version: 1,
     issueKey,
+    ...(issue ? { issue } : {}),
     branch,
     status: "queued",
     currentStep: 1,
@@ -164,6 +190,8 @@ export interface StepContext {
   stepNumber: number;
   totalSteps: number;
   logger: Logger;
+  /** Persist the in-progress job (for handlers that checkpoint side effects). */
+  save: () => void;
 }
 
 export type StepHandler = (
@@ -197,6 +225,7 @@ export async function runJob(
   options: JobRunnerOptions,
   issueKey: string,
   branch: string = branchNameForIssue(issueKey),
+  issue?: SafeIssue,
 ): Promise<RunJobResult> {
   const { store, logger, handlers } = options;
   const now = options.now ?? (() => new Date());
@@ -205,7 +234,7 @@ export async function runJob(
   let job = store.readJob(issueKey);
   const loaded = job !== undefined;
   if (!job) {
-    job = createJob(issueKey, now(), branch);
+    job = createJob(issueKey, now(), branch, issue);
     store.writeJob(job);
   }
 
@@ -265,6 +294,7 @@ export async function runJob(
         stepNumber: number,
         totalSteps: TOTAL_JOB_STEPS,
         logger,
+        save: () => store.writeJob(job),
       })) ?? {};
       completeStep(job, number, data, now());
       store.writeJob(job);
@@ -274,6 +304,38 @@ export async function runJob(
       );
     } catch (error) {
       if (error instanceof SimulatedCrash) throw error;
+      if (error instanceof JobStoppedError) {
+        completeStep(
+          job,
+          number,
+          {
+            ...(error.data ?? {}),
+            outcome: error.status,
+            reason: error.reason,
+          },
+          now(),
+        );
+        for (const remaining of job.steps) {
+          if (remaining.status === "pending") {
+            remaining.status = "skipped";
+            remaining.data = {
+              ...(remaining.data ?? {}),
+              reason: `job ${error.status}: ${error.reason}`,
+            };
+          }
+        }
+        job.status = error.status;
+        job.reason = error.reason;
+        job.currentStep = TOTAL_JOB_STEPS + 1;
+        job.updatedAt = now().toISOString();
+        store.writeJob(job);
+        logger.log(role, `job ${issueKey} ${error.status}: ${error.reason}`);
+        return {
+          job,
+          ...(resumedFromStep !== undefined ? { resumedFromStep } : {}),
+          skipped: false,
+        };
+      }
       const message = error instanceof Error ? error.message : String(error);
       failStep(job, number, message, now());
       store.writeJob(job);

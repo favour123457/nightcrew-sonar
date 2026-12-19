@@ -4,6 +4,7 @@ import {
   ConfigError,
   loadConfig,
   parseDotEnv,
+  sanitizedChildEnv,
 } from "../src/config.js";
 
 const BASE_ENV: NodeJS.ProcessEnv = {
@@ -48,6 +49,10 @@ describe("loadConfig", () => {
     expect(config.tirionBin).toBe("tirion");
     expect(config.cloneDir).toBe("var/clones/target");
     expect(config.runsDir).toBe("runs");
+    expect(config.githubApiUrl).toBe("https://api.github.com");
+    expect(config.sonarAnalysisTimeoutMs).toBe(600_000);
+    expect(config.sonarPollIntervalMs).toBe(15_000);
+    expect(config.targetTestTimeoutMs).toBe(600_000);
   });
 
   it("reads explicit overrides and strips trailing slashes from Sonar host", () => {
@@ -60,6 +65,10 @@ describe("loadConfig", () => {
       POLL_MINUTES: "5",
       MAX_ATTEMPTS_PER_ISSUE: "4",
       TARGET_TEST_COMMAND: "npm run test:ci",
+      GITHUB_API_URL: "https://github.example.test/api/",
+      SONAR_ANALYSIS_TIMEOUT_MS: "120000",
+      SONAR_POLL_INTERVAL_MS: "2500",
+      TARGET_TEST_TIMEOUT_MS: "90000",
     });
     expect(config.targetBaseBranch).toBe("develop");
     expect(config.sonarHostUrl).toBe("https://sonar.example.test");
@@ -68,6 +77,10 @@ describe("loadConfig", () => {
     expect(config.pollMinutes).toBe(5);
     expect(config.maxAttemptsPerIssue).toBe(4);
     expect(config.targetTestCommand).toBe("npm run test:ci");
+    expect(config.githubApiUrl).toBe("https://github.example.test/api");
+    expect(config.sonarAnalysisTimeoutMs).toBe(120_000);
+    expect(config.sonarPollIntervalMs).toBe(2500);
+    expect(config.targetTestTimeoutMs).toBe(90_000);
   });
 
   it("lists every missing required variable", () => {
@@ -123,5 +136,20 @@ describe("collectSecrets", () => {
     expect(secrets).toContain("api-key-value");
     expect(secrets).not.toContain("visible");
     expect(secrets).not.toContain("");
+  });
+});
+
+describe("sanitizedChildEnv", () => {
+  it("strips secret-looking variables but keeps ordinary ones", () => {
+    const env = sanitizedChildEnv({
+      PATH: "/usr/bin",
+      CI: "1",
+      SONAR_TOKEN: "sonar-secret-value",
+      GITHUB_TOKEN: "github-secret-value",
+      DISCORD_WEBHOOK_URL: "https://discord.test/api/webhooks/1/abc",
+      MY_API_KEY: "api-key-value",
+      UNSET: undefined,
+    });
+    expect(env).toEqual({ PATH: "/usr/bin", CI: "1" });
   });
 });

@@ -9,6 +9,7 @@
   },
   "scripts": {
     "crew": "tsx src/cli.ts",
+    "smoke": "tsx src/smoke.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit"

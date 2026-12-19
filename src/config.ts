@@ -11,6 +11,7 @@ export interface CrewConfig {
   sonarProjectKey: string;
   sonarToken: string;
   githubToken: string;
+  githubApiUrl: string;
   gateMode: GateMode;
   discordWebhookUrl: string;
   runHours: number;
@@ -20,6 +21,9 @@ export interface CrewConfig {
   tirionAccess: string;
   tirionPermissionMode: string;
   tirionTimeoutMs: number;
+  sonarAnalysisTimeoutMs: number;
+  sonarPollIntervalMs: number;
+  targetTestTimeoutMs: number;
   cloneDir: string;
   runsDir: string;
 }
@@ -147,6 +151,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): CrewConfig {
 
   const discordWebhookUrl = readString(env, "DISCORD_WEBHOOK_URL", "");
 
+  const githubApiUrl = readString(
+    env,
+    "GITHUB_API_URL",
+    "https://api.github.com",
+  ).replace(/\/+$/, "");
+  validateUrlLike("GITHUB_API_URL", githubApiUrl);
+
   return {
     targetRepoUrl,
     targetBaseBranch: readString(env, "TARGET_BASE_BRANCH", "main"),
@@ -156,6 +167,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): CrewConfig {
     sonarProjectKey: readString(env, "SONAR_PROJECT_KEY"),
     sonarToken: readString(env, "SONAR_TOKEN"),
     githubToken: readString(env, "GITHUB_TOKEN"),
+    githubApiUrl,
     gateMode: gateModeRaw,
     discordWebhookUrl,
     runHours: readNumber(env, "RUN_HOURS", 6.5, 0.01),
@@ -171,6 +183,19 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): CrewConfig {
       "auto-approve-ask",
     ),
     tirionTimeoutMs: readNumber(env, "TIRION_TIMEOUT_MS", 900_000, 1000),
+    sonarAnalysisTimeoutMs: readNumber(
+      env,
+      "SONAR_ANALYSIS_TIMEOUT_MS",
+      600_000,
+      1000,
+    ),
+    sonarPollIntervalMs: readNumber(env, "SONAR_POLL_INTERVAL_MS", 15_000, 100),
+    targetTestTimeoutMs: readNumber(
+      env,
+      "TARGET_TEST_TIMEOUT_MS",
+      600_000,
+      1000,
+    ),
     cloneDir: readString(env, "CREW_CLONE_DIR", "var/clones/target"),
     runsDir: readString(env, "RUNS_DIR", "runs"),
   };
@@ -200,4 +225,20 @@ export function collectSecrets(
     }
   }
   return [...secrets];
+}
+
+/**
+ * Environment for child processes that do not need the crew's credentials
+ * (target tests, Tirion): everything except secret-looking variables.
+ */
+export function sanitizedChildEnv(
+  env: NodeJS.ProcessEnv = process.env,
+): NodeJS.ProcessEnv {
+  const clean: NodeJS.ProcessEnv = {};
+  for (const [key, value] of Object.entries(env)) {
+    if (value === undefined) continue;
+    if (SECRET_KEY_PATTERN.test(key)) continue;
+    clean[key] = value;
+  }
+  return clean;
 }

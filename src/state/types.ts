@@ -87,6 +87,8 @@ export type JobStatus =
 export interface JobState {
   version: 1;
   issueKey: string;
+  /** Snapshot of the issue so a resumed job never needs the original queue. */
+  issue?: SafeIssue;
   branch: string;
   status: JobStatus;
   /** Number of the next step to run (1..6), or 7 once every step is finished. */
