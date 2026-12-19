@@ -91,6 +91,7 @@ function makeConfig(
     runHours: 6.5,
     pollMinutes: 15,
     maxAttemptsPerIssue: 3,
+    maxFixesPerNight: 0,
     tirionBin,
     tirionAccess: "workspace",
     tirionPermissionMode: "auto-approve-ask",
@@ -308,6 +309,7 @@ function crewOptions(
     memory?: ReturnType<typeof createFileVerdictMemory>;
     maxRateLimitBackoffs?: number;
     signal?: AbortSignal;
+    confirmPush?: (request: { repoUrl: string; branch: string }) => Promise<boolean>;
   } = {},
 ) {
   return {
@@ -325,6 +327,7 @@ function crewOptions(
     webhookUrl: "",
     now: fx.clock.now,
     sleep: fx.clock.sleep,
+    confirmPush: overrides.confirmPush ?? (async () => true),
     ...(overrides.maxRateLimitBackoffs !== undefined
       ? { maxRateLimitBackoffs: overrides.maxRateLimitBackoffs }
       : {}),
@@ -390,6 +393,24 @@ describe("runCrew full cycle", () => {
     expect(verdict?.status).toBe("fixed");
     expect(verdict?.night).toBe("2025-01-15");
     expect(verdict?.prUrl).toBe("https://github.test/o/r/pull/7");
+  });
+
+  it("starts at most MAX_FIXES_PER_NIGHT issues and skips the rest", async () => {
+    const fx = await makeFixture(
+      { maxFixesPerNight: 1 },
+      { issues: [makeIssue("AX-1"), makeIssue("AX-2")] },
+    );
+    const result = await runCrew(crewOptions(fx));
+
+    expect(result.state.stage).toBe("done");
+    expect(result.state.safeIssueKeys).toEqual(["AX-1", "AX-2"]);
+    expect(result.state.jobKeys).toEqual(["AX-1"]);
+    expect(fx.store.readJob("AX-1")?.status).toBe("done");
+    expect(fx.store.readJob("AX-2")).toBeUndefined();
+    expect(fx.remote.pushed).toEqual(["night-crew/ax-1"]);
+    expect(logText(fx.logger)).toContain(
+      "[Fixer] AX-2: skipped, MAX_FIXES_PER_NIGHT=1 already reached this night",
+    );
   });
 
   it("dry-run commits locally but pushes nothing, opens no PR, waits on no gate and records no verdict", async () => {

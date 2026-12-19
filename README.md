@@ -65,6 +65,7 @@ Copy `.env.example` to `.env` and fill it in. Values already present in the envi
 | `RUN_HOURS` | no | `6.5` | Deadline for `--night` loops, measured from the run's start. |
 | `POLL_MINUTES` | no | `15` | Sleep between cycles in `--night` mode. |
 | `MAX_ATTEMPTS_PER_ISSUE` | no | `3` | Failed attempts per issue before it is left for a human. |
+| `MAX_FIXES_PER_NIGHT` | no | `0` | Maximum issues started per night (`0` = unlimited). Remaining safe issues are skipped with a log line. |
 | `TIRION_BIN` | no | `tirion` | Headless Tirion executable. Bare names stay on `PATH`; a path (`./bin/tirion`) is resolved to an absolute path once at load. |
 | `TIRION_ACCESS` | no | `workspace` | `--access` passed to Tirion. |
 | `TIRION_PERMISSION_MODE` | no | `auto-approve-ask` | `--prompt-permission-mode` passed to Tirion. |

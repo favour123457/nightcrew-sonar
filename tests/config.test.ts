@@ -47,6 +47,7 @@ describe("loadConfig", () => {
     expect(config.runHours).toBe(6.5);
     expect(config.pollMinutes).toBe(15);
     expect(config.maxAttemptsPerIssue).toBe(3);
+    expect(config.maxFixesPerNight).toBe(0);
     expect(config.tirionBin).toBe("tirion");
     expect(config.cloneDir).toBe(resolve("var/clones/target"));
     expect(config.runsDir).toBe(resolve("runs"));
@@ -68,6 +69,7 @@ describe("loadConfig", () => {
       RUN_HOURS: "2",
       POLL_MINUTES: "5",
       MAX_ATTEMPTS_PER_ISSUE: "4",
+      MAX_FIXES_PER_NIGHT: "1",
       TARGET_TEST_COMMAND: "npm run test:ci",
       GITHUB_API_URL: "https://github.example.test/api/",
       SONAR_ANALYSIS_TIMEOUT_MS: "120000",
@@ -80,6 +82,7 @@ describe("loadConfig", () => {
     expect(config.runHours).toBe(2);
     expect(config.pollMinutes).toBe(5);
     expect(config.maxAttemptsPerIssue).toBe(4);
+    expect(config.maxFixesPerNight).toBe(1);
     expect(config.targetTestCommand).toBe("npm run test:ci");
     expect(config.githubApiUrl).toBe("https://github.example.test/api");
     expect(config.sonarAnalysisTimeoutMs).toBe(120_000);

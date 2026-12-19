@@ -214,6 +214,22 @@ describe("SonarClient.fetchOpenIssues", () => {
     ]);
   });
 
+  it("retries transient network failures before giving up", async () => {
+    let calls = 0;
+    const fetchImpl: FetchLike = async () => {
+      calls += 1;
+      if (calls === 1) throw new TypeError("fetch failed");
+      return jsonResponse({ total: 0, issues: [] });
+    };
+    const { client, sleeps, retries } = makeClient(fetchImpl);
+    await expect(client.fetchOpenIssues()).resolves.toEqual([]);
+    expect(calls).toBe(2);
+    expect(sleeps).toEqual([100]);
+    expect(retries).toEqual([
+      { attempt: 1, delayMs: 100, status: 0, path: "/api/issues/search" },
+    ]);
+  });
+
   it("retries 5xx with exponential backoff and then gives up", async () => {
     let calls = 0;
     const fetchImpl: FetchLike = async () => {
@@ -274,7 +290,7 @@ describe("SonarClient.getQualityGateStatus", () => {
       ],
     });
     const branchUrl = new URL(urls[0]!);
-    expect(branchUrl.pathname).toBe("/api/quality-gates/project_status");
+    expect(branchUrl.pathname).toBe("/api/qualitygates/project_status");
     expect(branchUrl.searchParams.get("projectKey")).toBe("example-key");
     expect(branchUrl.searchParams.get("branch")).toBe("night-crew/AX-1");
     expect(branchUrl.searchParams.has("pullRequest")).toBe(false);
@@ -327,6 +343,32 @@ describe("SonarClient.waitForAnalysis", () => {
     expect(result.status).toBe("OK");
     expect(calls).toBe(3);
     expect(sleeps).toEqual([1000, 1000]);
+  });
+
+  it("keeps polling after a transient network failure", async () => {
+    let clock = 0;
+    let calls = 0;
+    const fetchImpl: FetchLike = async () => {
+      calls += 1;
+      if (calls === 1) throw new TypeError("fetch failed");
+      return jsonResponse({ projectStatus: { status: "OK", conditions: [] } });
+    };
+    const sleeps: number[] = [];
+    const { client } = makeClient(fetchImpl, {
+      maxRetries: 0,
+      now: () => clock,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+        clock += ms;
+      },
+    });
+    const result = await client.waitForAnalysis(
+      { pullRequest: "7" },
+      { timeoutMs: 10_000, pollIntervalMs: 1000 },
+    );
+    expect(result.status).toBe("OK");
+    expect(calls).toBe(2);
+    expect(sleeps).toEqual([1000]);
   });
 
   it("throws SonarAnalysisTimeoutError when the analysis never finishes", async () => {

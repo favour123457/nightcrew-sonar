@@ -21,6 +21,7 @@ import {
   createGatekeeperHandlers,
   type GatekeeperGitHub,
   type GatekeeperSonar,
+  type PushConfirmer,
 } from "./gatekeeper.js";
 import { buildMorningReport, writeTextAtomic } from "./reporter.js";
 import type { VerdictMemory } from "../memory.js";
@@ -55,6 +56,8 @@ export interface CycleDeps {
   dryRun?: boolean;
   secrets?: readonly string[];
   now?: () => Date;
+  /** Injectable pre-push confirmation; defaults to prompting on stdin. */
+  confirmPush?: PushConfirmer;
 }
 
 export interface CycleResult {
@@ -180,6 +183,9 @@ export async function runCycle(deps: CycleDeps): Promise<CycleResult> {
       cloneDir,
     });
     let processed = 0;
+    const maxFixes = config.maxFixesPerNight;
+    const handledThisNight = new Set(state.jobKeys);
+    let fixesThisNight = handledThisNight.size;
     for (const issueKey of state.safeIssueKeys) {
       const issue = safeIssueFor(state, issueKey);
       if (!issue) {
@@ -205,6 +211,18 @@ export async function runCycle(deps: CycleDeps): Promise<CycleResult> {
           // Steps 4-6 belong to the Gatekeeper stage.
           continue;
         }
+      }
+      const isNewThisNight = !handledThisNight.has(issueKey);
+      if (isNewThisNight && maxFixes > 0 && fixesThisNight >= maxFixes) {
+        logger.log(
+          "Fixer",
+          `${issueKey}: skipped, MAX_FIXES_PER_NIGHT=${maxFixes} already reached this night`,
+        );
+        continue;
+      }
+      if (isNewThisNight) {
+        handledThisNight.add(issueKey);
+        fixesThisNight += 1;
       }
       try {
         const result = await runJob(
@@ -247,6 +265,7 @@ export async function runCycle(deps: CycleDeps): Promise<CycleResult> {
       git,
       sonar,
       ...(deps.github ? { github: deps.github } : {}),
+      ...(deps.confirmPush ? { confirmPush: deps.confirmPush } : {}),
       cloneDir,
       dryRun,
     });

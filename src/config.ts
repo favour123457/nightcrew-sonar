@@ -18,6 +18,8 @@ export interface CrewConfig {
   runHours: number;
   pollMinutes: number;
   maxAttemptsPerIssue: number;
+  /** Cap on issues started per night; 0 means unlimited. */
+  maxFixesPerNight: number;
   tirionBin: string;
   tirionAccess: string;
   tirionPermissionMode: string;
@@ -190,6 +192,7 @@ export function loadConfig(
     maxAttemptsPerIssue: Math.floor(
       readNumber(env, "MAX_ATTEMPTS_PER_ISSUE", 3, 1),
     ),
+    maxFixesPerNight: Math.floor(readNumber(env, "MAX_FIXES_PER_NIGHT", 0, 0)),
     tirionBin,
     tirionAccess: readString(env, "TIRION_ACCESS", "workspace"),
     tirionPermissionMode: readString(

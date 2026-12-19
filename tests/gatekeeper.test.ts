@@ -23,6 +23,7 @@ import {
   formatFailedConditions,
   type GatekeeperGitHub,
   type GatekeeperSonar,
+  type PushConfirmer,
 } from "../src/crew/gatekeeper.js";
 import { createFixerHandlers, createTirionRunner } from "../src/crew/fixer.js";
 import { JobStoppedError, runJob } from "../src/state/steps.js";
@@ -98,6 +99,7 @@ function makeConfig(
     runHours: 6.5,
     pollMinutes: 15,
     maxAttemptsPerIssue: 3,
+    maxFixesPerNight: 0,
     tirionBin,
     tirionAccess: "workspace",
     tirionPermissionMode: "auto-approve-ask",
@@ -249,7 +251,7 @@ async function runPipeline(
   fx: PipelineFixture,
   gh: GatekeeperGitHub,
   sonar: GatekeeperSonar,
-  options: { dryRun?: boolean } = {},
+  options: { dryRun?: boolean; confirmPush?: PushConfirmer } = {},
 ): Promise<{ job: JobState; store: CrewStore }> {
   const store = new CrewStore(fx.dir);
   const tirion = createTirionRunner({ config: fx.config });
@@ -266,6 +268,7 @@ async function runPipeline(
     sonar,
     github: gh,
     dryRun: options.dryRun === true,
+    confirmPush: options.confirmPush ?? (async () => true),
   });
   const result = await runJob(
     {
@@ -750,6 +753,7 @@ describe("Gatekeeper pipeline (GATE_MODE=pr)", () => {
       git: fx.git,
       sonar,
       github: fx.github,
+      confirmPush: async () => true,
     });
     const job: JobState = {
       version: 1,
@@ -880,6 +884,7 @@ describe("Gatekeeper failure cleanup resilience", () => {
       git: fx.git,
       sonar: fakeSonar(GATE_OK).sonar,
       github: fx.github,
+      confirmPush: async () => true,
     });
     await fx.git.ensureClone(fx.config.targetRepoUrl, fx.config.cloneDir, "main");
     const job: JobState = {
@@ -917,5 +922,38 @@ describe("Gatekeeper failure cleanup resilience", () => {
         }),
       ),
     ).rejects.toThrow(/base branch/);
+  });
+
+  it("prints the repo and branch and pushes nothing when the confirmation is declined", async () => {
+    const fx = await fixture();
+    const { sonar } = fakeSonar(GATE_OK);
+    const seen: Parameters<PushConfirmer>[0][] = [];
+    const confirmPush: PushConfirmer = async (request) => {
+      seen.push(request);
+      return false;
+    };
+    await expect(
+      runPipeline(fx, fx.github, sonar, { confirmPush }),
+    ).rejects.toThrow(/declined; nothing was pushed/);
+    expect(seen).toEqual([
+      {
+        issueKey: "AX-1",
+        repoUrl: fx.config.targetRepoUrl,
+        branch: "night-crew/ax-1",
+        baseBranch: "main",
+      },
+    ]);
+    expect(fx.remote.pushed).toEqual([]);
+    expect(fx.calls).toEqual([]);
+    const job = new CrewStore(fx.dir).readJob("AX-1")!;
+    expect(job.status).toBe("failed");
+    expect(job.steps[4]!.status).toBe("failed");
+    expect(
+      fx.logger.lines.some((line) =>
+        line.includes(
+          `about to push branch night-crew/ax-1 to repo ${fx.config.targetRepoUrl}`,
+        ),
+      ),
+    ).toBe(true);
   });
 });

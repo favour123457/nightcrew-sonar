@@ -34,6 +34,13 @@ export class SonarAnalysisTimeoutError extends Error {
   }
 }
 
+export class SonarNetworkError extends Error {
+  constructor(message: string, options?: ErrorOptions) {
+    super(message, options);
+    this.name = "SonarNetworkError";
+  }
+}
+
 export type FetchLike = (
   input: string,
   init?: RequestInit,
@@ -147,6 +154,14 @@ function parseRetryAfter(header: string | null): number | undefined {
   return undefined;
 }
 
+function isTransientSonarError(error: unknown): boolean {
+  if (error instanceof SonarNetworkError) return true;
+  return (
+    error instanceof SonarApiError &&
+    (error.status === 429 || error.status >= 500)
+  );
+}
+
 function normalizeGateStatus(status: string | undefined): QualityGateStatus {
   const upper = (status ?? "").toUpperCase();
   if (upper === "OK" || upper === "ERROR" || upper === "WARN") return upper;
@@ -211,12 +226,32 @@ export class SonarClient {
   private async requestJson<T>(url: URL, what: string): Promise<T> {
     let attempt = 0;
     for (;;) {
-      const response = await this.fetchImpl(url.toString(), {
-        headers: {
-          Authorization: sonarAuthHeader(this.token),
-          Accept: "application/json",
-        },
-      });
+      let response: Response;
+      try {
+        response = await this.fetchImpl(url.toString(), {
+          headers: {
+            Authorization: sonarAuthHeader(this.token),
+            Accept: "application/json",
+          },
+        });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        if (attempt >= this.maxRetries) {
+          throw new SonarNetworkError(`${what} failed: ${message}`, {
+            cause: error,
+          });
+        }
+        const delayMs = this.retryBaseMs * 2 ** attempt;
+        attempt += 1;
+        this.onRetry?.({
+          attempt,
+          delayMs,
+          status: 0,
+          path: url.pathname,
+        });
+        await this.sleep(delayMs);
+        continue;
+      }
       if (response.ok) {
         return (await response.json()) as T;
       }
@@ -274,7 +309,7 @@ export class SonarClient {
 
   /** Read the quality gate for a branch or a pull request. */
   async getQualityGateStatus(ref: SonarRef): Promise<QualityGateResult> {
-    const url = new URL("/api/quality-gates/project_status", this.hostUrl);
+    const url = new URL("/api/qualitygates/project_status", this.hostUrl);
     url.searchParams.set("projectKey", this.projectKey);
     if ("pullRequest" in ref) {
       url.searchParams.set("pullRequest", ref.pullRequest);
@@ -311,7 +346,14 @@ export class SonarClient {
     const pollIntervalMs = options.pollIntervalMs ?? 15_000;
     const startedAt = this.now();
     for (;;) {
-      const result = await this.getQualityGateStatus(ref);
+      let result: QualityGateResult;
+      try {
+        result = await this.getQualityGateStatus(ref);
+      } catch (error) {
+        // A transient network/5xx blip must not discard an otherwise healthy PR.
+        if (!isTransientSonarError(error)) throw error;
+        result = { status: "NONE", conditions: [] };
+      }
       if (result.status !== "NONE") return result;
       const elapsed = this.now() - startedAt;
       if (elapsed >= timeoutMs) {

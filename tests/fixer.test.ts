@@ -100,6 +100,7 @@ function makeConfig(
     runHours: 6.5,
     pollMinutes: 15,
     maxAttemptsPerIssue: 3,
+    maxFixesPerNight: 0,
     tirionBin,
     tirionAccess: "workspace",
     tirionPermissionMode: "auto-approve-ask",

@@ -27,6 +27,32 @@ export interface GatekeeperSonar {
   ): Promise<QualityGateResult>;
 }
 
+export interface PushConfirmationRequest {
+  issueKey: string;
+  repoUrl: string;
+  branch: string;
+  baseBranch: string;
+}
+
+export type PushConfirmer = (request: PushConfirmationRequest) => Promise<boolean>;
+
+/** Default pre-push gate: print the destination and wait for the user to type y. */
+export async function promptPushConfirmation(
+  request: PushConfirmationRequest,
+): Promise<boolean> {
+  const { createInterface } = await import("node:readline/promises");
+  process.stdout.write(
+    `About to push branch "${request.branch}" to repo ${request.repoUrl}.\nType y to continue: `,
+  );
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  try {
+    const answer = await rl.question("");
+    return answer.trim().toLowerCase() === "y";
+  } finally {
+    rl.close();
+  }
+}
+
 export interface GatekeeperOptions {
   config: CrewConfig;
   logger: Logger;
@@ -36,6 +62,8 @@ export interface GatekeeperOptions {
   github?: GatekeeperGitHub;
   cloneDir?: string;
   dryRun?: boolean;
+  /** Injectable for tests; defaults to reading a y confirmation from stdin. */
+  confirmPush?: PushConfirmer;
 }
 
 export function formatFailedConditions(gate: QualityGateResult): string {
@@ -101,6 +129,7 @@ export function createGatekeeperHandlers(options: GatekeeperOptions): {
   // against whatever cwd a later child command happens to run in.
   const cloneDir = requireAbsoluteCloneDir(options.cloneDir ?? config.cloneDir);
   const dryRun = options.dryRun === true;
+  const confirmPush = options.confirmPush ?? promptPushConfirmation;
   let githubClient: GatekeeperGitHub | undefined = options.github;
   const getGitHub = (): GatekeeperGitHub => {
     if (!githubClient) githubClient = defaultGitHub(config);
@@ -218,6 +247,25 @@ export function createGatekeeperHandlers(options: GatekeeperOptions): {
     if (ahead <= 0) {
       throw new Error(
         `nothing to publish for ${job.issueKey}: no commits ahead of ${config.targetBaseBranch}`,
+      );
+    }
+    log.log(
+      "Gatekeeper",
+      `${job.issueKey}: about to push branch ${job.branch} to repo ${config.targetRepoUrl}; waiting for confirmation`,
+    );
+    const confirmed = await confirmPush({
+      issueKey: job.issueKey,
+      repoUrl: config.targetRepoUrl,
+      branch: job.branch,
+      baseBranch: config.targetBaseBranch,
+    });
+    if (!confirmed) {
+      log.log(
+        "Gatekeeper",
+        `${job.issueKey}: push to ${config.targetRepoUrl} (${job.branch}) declined; nothing was pushed`,
+      );
+      throw new Error(
+        `push of branch ${job.branch} to ${config.targetRepoUrl} declined; nothing was pushed`,
       );
     }
     await git.pushBranch(cloneDir, job.branch, config.targetBaseBranch);
