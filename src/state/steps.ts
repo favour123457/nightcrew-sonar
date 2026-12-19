@@ -204,6 +204,8 @@ export interface JobRunnerOptions {
   handlers: Partial<Record<JobStepName, StepHandler>>;
   /** Failed attempts allowed per issue before the job is left for a human. */
   maxAttempts?: number;
+  /** Stop after completing this step number (used to hand a job between roles). */
+  stopAfterStep?: number;
   now?: () => Date;
 }
 
@@ -344,6 +346,17 @@ export async function runJob(
         `step ${number} of ${TOTAL_JOB_STEPS} (${step.name}) failed for ${issueKey}: ${message}`,
       );
       throw error;
+    }
+
+    if (
+      options.stopAfterStep !== undefined &&
+      number >= options.stopAfterStep
+    ) {
+      return {
+        job,
+        ...(resumedFromStep !== undefined ? { resumedFromStep } : {}),
+        skipped: false,
+      };
     }
 
     next = firstIncompleteStep(job);

@@ -100,6 +100,12 @@ export interface CrewStoreOptions {
   isProcessAlive?: (pid: number) => boolean;
 }
 
+/** A saved Omega workflow checkpoint plus when it was written. */
+export interface CheckpointEntry {
+  savedAt: string;
+  checkpoint: unknown;
+}
+
 export interface CreateRunStateOptions {
   night: string;
   dryRun: boolean;
@@ -163,6 +169,18 @@ export class CrewStore {
 
   writeState(state: RunState): void {
     writeJsonAtomic(this.statePath, state);
+  }
+
+  readCheckpoint(): CheckpointEntry | undefined {
+    return readJsonFile<CheckpointEntry>(this.checkpointPath);
+  }
+
+  writeCheckpoint(entry: CheckpointEntry): void {
+    writeJsonAtomic(this.checkpointPath, entry);
+  }
+
+  clearCheckpoint(): void {
+    rmSync(this.checkpointPath, { force: true });
   }
 
   readJob(issueKey: string): JobState | undefined {

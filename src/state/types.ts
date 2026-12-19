@@ -121,4 +121,6 @@ export interface RunState {
   needsYou: NeedsYouItem[];
   jobKeys: string[];
   heartbeat?: string;
+  /** Honest failure notes from the run (cycle-level errors), shown in the morning report. */
+  errors?: string[];
 }
