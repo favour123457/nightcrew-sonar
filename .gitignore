@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# Runtime state and logs
+runs/
+*.log
+
+# Local clones of the target repository
+var/
+
+# Editor and OS noise
+.DS_Store
+.idea/
+.vscode/
