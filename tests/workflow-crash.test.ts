@@ -1,15 +1,8 @@
-import {
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { CrewConfig } from "../src/config.js";
-import { Git, runCommand } from "../src/integrations/git.js";
+import { Git } from "../src/integrations/git.js";
 import { SonarApiError, type QualityGateResult, type SonarRef } from "../src/integrations/sonar.js";
 import type { PullRequest } from "../src/integrations/github.js";
 import { createTirionRunner, type TirionRunner, type TirionRunResult } from "../src/crew/fixer.js";
@@ -25,99 +18,15 @@ import { CrewStore } from "../src/state/store.js";
 import type { SonarIssue } from "../src/state/types.js";
 import { memoryLogger } from "./helpers/memory-logger.js";
 import { createFakeRemoteGit } from "./helpers/fake-remote.js";
+import {
+  GIT_ENV,
+  makeOrigin,
+  makeSonarIssue,
+  makeTestConfig as makeConfig,
+  useTempDirs,
+} from "./helpers/test-fixtures.js";
 
-const tempDirs: string[] = [];
-function tempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), "night-crew-flow-"));
-  tempDirs.push(dir);
-  return dir;
-}
-
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-const GIT_ENV: NodeJS.ProcessEnv = {
-  ...process.env,
-  GIT_AUTHOR_NAME: "test",
-  GIT_AUTHOR_EMAIL: "test@example.test",
-  GIT_COMMITTER_NAME: "test",
-  GIT_COMMITTER_EMAIL: "test@example.test",
-  GIT_TERMINAL_PROMPT: "0",
-};
-
-async function git(args: string[], cwd: string): Promise<string> {
-  const result = await runCommand("git", args, { cwd, env: GIT_ENV });
-  if (result.exitCode !== 0) {
-    throw new Error(`git ${args.join(" ")} failed: ${result.stderr}`);
-  }
-  return result.stdout.trim();
-}
-
-async function makeOrigin(dir: string): Promise<string> {
-  const origin = join(dir, "origin");
-  mkdirSync(join(origin, "src"), { recursive: true });
-  await git(["init", "-b", "main"], origin);
-  writeFileSync(
-    join(origin, "src", "app.js"),
-    "export function f(x) {\n  return x == null ? 0 : x;\n}\n",
-  );
-  writeFileSync(join(origin, "src", "app.test.js"), "export const ok = true;\n");
-  await git(["add", "."], origin);
-  await git(["commit", "-m", "initial"], origin);
-  return origin;
-}
-
-function makeConfig(
-  dir: string,
-  origin: string,
-  tirionBin: string,
-  overrides: Partial<CrewConfig> = {},
-): CrewConfig {
-  return {
-    targetRepoUrl: origin,
-    targetBaseBranch: "main",
-    targetTestCommand: "true",
-    sonarHostUrl: "https://sonarcloud.io",
-    sonarOrg: "org",
-    sonarProjectKey: "proj",
-    sonarToken: "sonar-token-value",
-    githubToken: "github-token-value",
-    githubApiUrl: "https://api.github.com",
-    gateMode: "pr",
-    discordWebhookUrl: "",
-    runHours: 6.5,
-    pollMinutes: 15,
-    maxAttemptsPerIssue: 3,
-    maxFixesPerNight: 0,
-    tirionBin,
-    tirionAccess: "workspace",
-    tirionPermissionMode: "auto-approve-ask",
-    tirionTimeoutMs: 20_000,
-    sonarAnalysisTimeoutMs: 1_000,
-    sonarPollIntervalMs: 100,
-    targetTestTimeoutMs: 5_000,
-    cloneDir: join(dir, "clone"),
-    runsDir: join(dir, "runs"),
-    ...overrides,
-  };
-}
-
-function makeIssue(key = "AX-1"): SonarIssue {
-  return {
-    key,
-    rule: "S2259",
-    type: "BUG",
-    severity: "MAJOR",
-    project: "proj",
-    file: "src/app.js",
-    line: 2,
-    message: "Fix this null check",
-    flows: [],
-  };
-}
+const tempDir = useTempDirs("night-crew-flow-");
 
 function writeFakeTirion(dir: string): string {
   const scriptPath = join(dir, "fake-tirion.mjs");
@@ -277,7 +186,7 @@ async function makeFixture(
   const store = new CrewStore(config.runsDir);
   const logger = memoryLogger();
   const gh = makeFakeGitHub();
-  const sonar = makeFakeSonar(options.issues ?? [makeIssue()], {
+  const sonar = makeFakeSonar(options.issues ?? [makeSonarIssue()], {
     ...(options.failFetches ? { failFetches: options.failFetches } : {}),
   });
   const clock = makeClock();
@@ -398,7 +307,7 @@ describe("runCrew full cycle", () => {
   it("starts at most MAX_FIXES_PER_NIGHT issues and skips the rest", async () => {
     const fx = await makeFixture(
       { maxFixesPerNight: 1 },
-      { issues: [makeIssue("AX-1"), makeIssue("AX-2")] },
+      { issues: [makeSonarIssue({ key: "AX-1" }), makeSonarIssue({ key: "AX-2" })] },
     );
     const result = await runCrew(crewOptions(fx));
 

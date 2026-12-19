@@ -1,14 +1,6 @@
-import {
-  existsSync,
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { afterEach, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { CrewConfig } from "../src/config.js";
 import {
   Git,
@@ -16,7 +8,6 @@ import {
   assertSafeJobBranch,
   buildGitEnv,
   ensureAskPass,
-  runCommand,
 } from "../src/integrations/git.js";
 import { buildFixPrompt } from "../src/crew/fixer-prompt.js";
 import {
@@ -28,104 +19,28 @@ import {
 } from "../src/crew/fixer.js";
 import { JobStoppedError, runJob } from "../src/state/steps.js";
 import { CrewStore } from "../src/state/store.js";
-import type { JobStepName, SafeIssue } from "../src/state/types.js";
+import type { JobStepName } from "../src/state/types.js";
 import { memoryLogger } from "./helpers/memory-logger.js";
 import { createFakeRemoteGit } from "./helpers/fake-remote.js";
+import {
+  GIT_ENV,
+  makeIssue,
+  makeOrigin,
+  makeTestConfig,
+  useTempDirs,
+} from "./helpers/test-fixtures.js";
 
-const tempDirs: string[] = [];
-function tempDir(): string {
-  const dir = mkdtempSync(join(tmpdir(), "night-crew-fixer-"));
-  tempDirs.push(dir);
-  return dir;
-}
-
-afterEach(() => {
-  for (const dir of tempDirs.splice(0)) {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-const GIT_ENV: NodeJS.ProcessEnv = {
-  ...process.env,
-  GIT_AUTHOR_NAME: "test",
-  GIT_AUTHOR_EMAIL: "test@example.test",
-  GIT_COMMITTER_NAME: "test",
-  GIT_COMMITTER_EMAIL: "test@example.test",
-  GIT_TERMINAL_PROMPT: "0",
-};
-
-async function git(args: string[], cwd?: string): Promise<string> {
-  const result = await runCommand("git", args, { cwd, env: GIT_ENV });
-  if (result.exitCode !== 0) {
-    throw new Error(
-      `git ${args.join(" ")} failed (exit ${result.exitCode}): ${result.stderr}`,
-    );
-  }
-  return result.stdout.trim();
-}
-
-/** Create a local origin repo whose main branch has one initial commit. */
-async function makeOrigin(dir: string): Promise<string> {
-  const origin = join(dir, "origin");
-  mkdirSync(join(origin, "src"), { recursive: true });
-  await git(["init", "-b", "main"], origin);
-  writeFileSync(
-    join(origin, "src", "app.js"),
-    "export function f(x) {\n  return x == null ? 0 : x;\n}\n",
-  );
-  writeFileSync(join(origin, "src", "app.test.js"), "export const ok = true;\n");
-  writeFileSync(join(origin, "package.json"), '{ "name": "target" }\n');
-  await git(["add", "."], origin);
-  await git(["commit", "-m", "initial"], origin);
-  return origin;
-}
+const tempDir = useTempDirs("night-crew-fixer-");
 
 function makeConfig(
   dir: string,
   origin: string,
   tirionBin = "tirion",
 ): CrewConfig {
-  return {
-    targetRepoUrl: origin,
-    targetBaseBranch: "main",
+  return makeTestConfig(dir, origin, tirionBin, {
     targetTestCommand: "",
-    sonarHostUrl: "https://sonarcloud.io",
-    sonarOrg: "org",
-    sonarProjectKey: "proj",
-    sonarToken: "sonar-token-value",
-    githubToken: "github-token-value",
-    githubApiUrl: "https://api.github.com",
-    gateMode: "pr",
-    discordWebhookUrl: "",
-    runHours: 6.5,
-    pollMinutes: 15,
-    maxAttemptsPerIssue: 3,
-    maxFixesPerNight: 0,
-    tirionBin,
-    tirionAccess: "workspace",
-    tirionPermissionMode: "auto-approve-ask",
-    tirionTimeoutMs: 20_000,
-    sonarAnalysisTimeoutMs: 1_000,
-    sonarPollIntervalMs: 100,
     targetTestTimeoutMs: 1_000,
-    cloneDir: join(dir, "clone"),
-    runsDir: join(dir, "runs"),
-  };
-}
-
-function makeIssue(key = "AX-1"): SafeIssue {
-  return {
-    key,
-    rule: "S2259",
-    type: "BUG",
-    severity: "MAJOR",
-    project: "proj",
-    file: "src/app.js",
-    line: 2,
-    message: "Fix this null check",
-    flows: [],
-    estimatedFiles: ["src/app.js"],
-  };
+  });
 }
 
 function writeFakeTirion(dir: string, behavior: string, extra = ""): string {
@@ -167,6 +82,32 @@ process.exit(0);
 `;
   writeFileSync(scriptPath, script, { mode: 0o755 });
   return scriptPath;
+}
+
+interface FixerHarness {
+  dir: string;
+  origin: string;
+  config: CrewConfig;
+  logger: ReturnType<typeof memoryLogger>;
+  gitClient: Git;
+  tirion: ReturnType<typeof createTirionRunner>;
+}
+
+async function setupFixer(
+  behavior: string,
+  options: { prepareBranch?: boolean } = {},
+): Promise<FixerHarness> {
+  const dir = tempDir();
+  const origin = await makeOrigin(dir, { packageJson: true });
+  const config = makeConfig(dir, origin, writeFakeTirion(dir, behavior));
+  const logger = memoryLogger();
+  const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
+  if (options.prepareBranch ?? true) {
+    await gitClient.ensureClone(config.targetRepoUrl, config.cloneDir, "main");
+    await gitClient.ensureBranch(config.cloneDir, "night-crew/ax-1", "main");
+  }
+  const tirion = createTirionRunner({ config });
+  return { dir, origin, config, logger, gitClient, tirion };
 }
 
 describe("validateChangedFiles", () => {
@@ -258,7 +199,7 @@ describe("prompt and commit message", () => {
 describe("git helpers", () => {
   it("clones, branches, commits and pushes only night-crew branches", async () => {
     const dir = tempDir();
-    const origin = await makeOrigin(dir);
+    const origin = await makeOrigin(dir, { packageJson: true });
     const cloneDir = join(dir, "clone");
     const { git: gitClient, remote } = createFakeRemoteGit(GIT_ENV);
 
@@ -334,7 +275,7 @@ describe("git helpers", () => {
 
   it("resets dirty worktrees and reports failed commands", async () => {
     const dir = tempDir();
-    const origin = await makeOrigin(dir);
+    const origin = await makeOrigin(dir, { packageJson: true });
     const cloneDir = join(dir, "clone");
     const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
     await gitClient.ensureClone(origin, cloneDir, "main");
@@ -369,7 +310,7 @@ describe("git helpers", () => {
 describe("createTirionRunner", () => {
   it("invokes tirion headless with the confirmed flags and returns its summary", async () => {
     const dir = tempDir();
-    const origin = await makeOrigin(dir);
+    const origin = await makeOrigin(dir, { packageJson: true });
     const argvPath = join(dir, "argv.json");
     const fake = writeFakeTirion(
       dir,
@@ -413,7 +354,7 @@ describe("createTirionRunner", () => {
 
   it("returns the non-zero exit code and stderr from tirion", async () => {
     const dir = tempDir();
-    const origin = await makeOrigin(dir);
+    const origin = await makeOrigin(dir, { packageJson: true });
     const fake = writeFakeTirion(dir, "fail");
     const config = makeConfig(dir, origin, fake);
     const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
@@ -430,7 +371,7 @@ describe("createTirionRunner", () => {
 
   it("refuses a relative clone directory without running tirion", async () => {
     const dir = tempDir();
-    const origin = await makeOrigin(dir);
+    const origin = await makeOrigin(dir, { packageJson: true });
     const argvPath = join(dir, "argv.json");
     const fake = writeFakeTirion(
       dir,
@@ -447,7 +388,7 @@ describe("createTirionRunner", () => {
 
   it("refuses a missing clone directory, naming the path", async () => {
     const dir = tempDir();
-    const origin = await makeOrigin(dir);
+    const origin = await makeOrigin(dir, { packageJson: true });
     const fake = writeFakeTirion(dir, "ok");
     const config = makeConfig(dir, origin, fake);
     const missing = join(dir, "does-not-exist");
@@ -460,7 +401,7 @@ describe("createTirionRunner", () => {
 
   it("refuses a clone whose expected branch is not checked out", async () => {
     const dir = tempDir();
-    const origin = await makeOrigin(dir);
+    const origin = await makeOrigin(dir, { packageJson: true });
     const fake = writeFakeTirion(dir, "ok");
     const config = makeConfig(dir, origin, fake);
     const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
@@ -479,15 +420,7 @@ describe("createTirionRunner", () => {
 
 describe("runFixer", () => {
   it("clones, branches, runs tirion, enforces limits and commits two files", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
-    const fake = writeFakeTirion(dir, "ok");
-    const config = makeConfig(dir, origin, fake);
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
-    await gitClient.ensureClone(config.targetRepoUrl, config.cloneDir, "main");
-    await gitClient.ensureBranch(config.cloneDir, "night-crew/ax-1", "main");
-    const tirion = createTirionRunner({ config });
+    const { config, logger, gitClient, tirion } = await setupFixer("ok");
 
     const outcome = await runFixer(
       config.cloneDir,
@@ -516,15 +449,7 @@ describe("runFixer", () => {
   });
 
   it("discards a fix that touches a config file", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
-    const fake = writeFakeTirion(dir, "config");
-    const config = makeConfig(dir, origin, fake);
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
-    await gitClient.ensureClone(config.targetRepoUrl, config.cloneDir, "main");
-    await gitClient.ensureBranch(config.cloneDir, "night-crew/ax-1", "main");
-    const tirion = createTirionRunner({ config });
+    const { config, logger, gitClient, tirion } = await setupFixer("config");
 
     const error = await runFixer(
       config.cloneDir,
@@ -542,15 +467,8 @@ describe("runFixer", () => {
   });
 
   it("discards a fix that touches more than two files", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
-    const fake = writeFakeTirion(dir, "three-files");
-    const config = makeConfig(dir, origin, fake);
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
-    await gitClient.ensureClone(config.targetRepoUrl, config.cloneDir, "main");
-    await gitClient.ensureBranch(config.cloneDir, "night-crew/ax-1", "main");
-    const tirion = createTirionRunner({ config });
+    const { config, logger, gitClient, tirion } =
+      await setupFixer("three-files");
 
     await expect(
       runFixer(config.cloneDir, makeIssue(), "night-crew/ax-1", {
@@ -563,15 +481,7 @@ describe("runFixer", () => {
   });
 
   it("throws (not discards) when tirion makes no changes", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
-    const fake = writeFakeTirion(dir, "noop");
-    const config = makeConfig(dir, origin, fake);
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
-    await gitClient.ensureClone(config.targetRepoUrl, config.cloneDir, "main");
-    await gitClient.ensureBranch(config.cloneDir, "night-crew/ax-1", "main");
-    const tirion = createTirionRunner({ config });
+    const { config, logger, gitClient, tirion } = await setupFixer("noop");
 
     await expect(
       runFixer(config.cloneDir, makeIssue(), "night-crew/ax-1", {
@@ -584,15 +494,7 @@ describe("runFixer", () => {
   });
 
   it("throws with tirion's exit code and stderr detail when tirion fails", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
-    const fake = writeFakeTirion(dir, "fail");
-    const config = makeConfig(dir, origin, fake);
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
-    await gitClient.ensureClone(config.targetRepoUrl, config.cloneDir, "main");
-    await gitClient.ensureBranch(config.cloneDir, "night-crew/ax-1", "main");
-    const tirion = createTirionRunner({ config });
+    const { config, logger, gitClient, tirion } = await setupFixer("fail");
 
     await expect(
       runFixer(config.cloneDir, makeIssue(), "night-crew/ax-1", {
@@ -605,13 +507,8 @@ describe("runFixer", () => {
   });
 
   it("reuses an existing commit on resume instead of calling tirion again", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
-    const config = makeConfig(dir, origin, writeFakeTirion(dir, "ok"));
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
-    await gitClient.ensureClone(config.targetRepoUrl, config.cloneDir, "main");
-    await gitClient.ensureBranch(config.cloneDir, "night-crew/ax-1", "main");
+    const { dir, origin, config, logger, gitClient } =
+      await setupFixer("ok");
     const first = await runFixer(
       config.cloneDir,
       makeIssue(),
@@ -642,11 +539,9 @@ describe("runFixer", () => {
   });
 
   it("rejects a relative clone directory in runFixer", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
-    const config = makeConfig(dir, origin, writeFakeTirion(dir, "ok"));
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
+    const { config, logger, gitClient } = await setupFixer("ok", {
+      prepareBranch: false,
+    });
     await expect(
       runFixer("var/clones/target", makeIssue(), "night-crew/ax-1", {
         logger,
@@ -658,11 +553,9 @@ describe("runFixer", () => {
   });
 
   it("runs the clone step first when the clone directory is missing", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
-    const config = makeConfig(dir, origin, writeFakeTirion(dir, "ok"));
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
+    const { config, logger, gitClient } = await setupFixer("ok", {
+      prepareBranch: false,
+    });
     expect(existsSync(join(config.cloneDir, ".git"))).toBe(false);
     const outcome = await runFixer(
       config.cloneDir,
@@ -689,15 +582,14 @@ describe("runFixer", () => {
   });
 
   it("fails clearly naming the clone path when missing and cloning fails", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
+    const { dir, config, logger, gitClient } = await setupFixer("ok", {
+      prepareBranch: false,
+    });
     const badConfig = {
-      ...makeConfig(dir, origin, writeFakeTirion(dir, "ok")),
+      ...config,
       targetRepoUrl: join(dir, "no-such-origin"),
     };
     const missing = join(dir, "missing-clone");
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
     const escaped = missing.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     await expect(
       runFixer(missing, makeIssue(), "night-crew/ax-1", {
@@ -737,13 +629,11 @@ describe("createFixerHandlers + runJob", () => {
     return handlers;
   }
 
-  it("runs claim, branch and fix and completes the job", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
-    const config = makeConfig(dir, origin, writeFakeTirion(dir, "ok"));
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
-    const tirion = createTirionRunner({ config });
+  async function runFixerJob(behavior: string) {
+    const { dir, config, logger, gitClient, tirion } = await setupFixer(
+      behavior,
+      { prepareBranch: false },
+    );
     const store = new CrewStore(dir);
     const result = await runJob(
       {
@@ -755,6 +645,11 @@ describe("createFixerHandlers + runJob", () => {
       "night-crew/ax-1",
       makeIssue(),
     );
+    return { config, logger, gitClient, result };
+  }
+
+  it("runs claim, branch and fix and completes the job", async () => {
+    const { logger, result } = await runFixerJob("ok");
     expect(result.job.status).toBe("done");
     const fixStep = result.job.steps[2]!;
     expect(fixStep.data?.files).toEqual(["src/app.js", "src/app.test.js"]);
@@ -769,23 +664,8 @@ describe("createFixerHandlers + runJob", () => {
   });
 
   it("stops a job as discarded and deletes its local branch on an unsafe diff", async () => {
-    const dir = tempDir();
-    const origin = await makeOrigin(dir);
-    const config = makeConfig(dir, origin, writeFakeTirion(dir, "config"));
-    const logger = memoryLogger();
-    const gitClient = new Git({ env: buildGitEnv(GIT_ENV) });
-    const tirion = createTirionRunner({ config });
-    const store = new CrewStore(dir);
-    const result = await runJob(
-      {
-        store,
-        logger,
-        handlers: jobHandlers(config, gitClient, tirion, logger),
-      },
-      "AX-1",
-      "night-crew/ax-1",
-      makeIssue(),
-    );
+    const { config, logger, gitClient, result } =
+      await runFixerJob("config");
     expect(result.job.status).toBe("discarded");
     expect(result.job.reason).toContain("dependency/config file package.json");
     expect(result.job.steps[3]!.status).toBe("skipped");
