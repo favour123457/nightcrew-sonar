@@ -138,7 +138,11 @@ export class GitHubClient {
   private readonly fetchImpl: GitHubFetchLike;
 
   constructor(options: GitHubClientOptions) {
-    this.apiUrl = options.apiUrl.replace(/\/+$/, "");
+    let apiUrl = options.apiUrl;
+    while (apiUrl.endsWith("/")) {
+      apiUrl = apiUrl.slice(0, -1);
+    }
+    this.apiUrl = apiUrl;
     this.graphqlUrl = this.apiUrl.endsWith("/api/v3")
       ? this.apiUrl.replace(/\/api\/v3$/, "/api/graphql")
       : `${this.apiUrl}/graphql`;
