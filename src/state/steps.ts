@@ -51,10 +51,12 @@ export const STEP_ROLES: Record<JobStepName, Role> = {
 };
 
 export function branchNameForIssue(issueKey: string): string {
-  const slug = issueKey
-    .toLowerCase()
-    .replace(/[^a-z0-9._-]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+  let slug = issueKey.toLowerCase().replace(/[^a-z0-9._-]+/g, "-");
+  let start = 0;
+  let end = slug.length;
+  while (start < end && slug[start] === "-") start += 1;
+  while (end > start && slug[end - 1] === "-") end -= 1;
+  slug = slug.slice(start, end);
   return `night-crew/${slug || "issue"}`;
 }
 
