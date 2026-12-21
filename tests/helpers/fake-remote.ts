@@ -19,8 +19,12 @@ export interface FakeRemote {
  */
 export function createFakeRemoteGit(
   env: NodeJS.ProcessEnv,
-  remote: FakeRemote = { branches: new Set<string>(), pushed: [] },
+  remote?: FakeRemote,
 ): { git: Git; remote: FakeRemote } {
+  const resolvedRemote: FakeRemote = remote ?? {
+    branches: new Set<string>(),
+    pushed: [],
+  };
   const gitEnv = buildGitEnv(env);
   const git = new Git({
     env: gitEnv,
@@ -37,8 +41,8 @@ export function createFakeRemoteGit(
             const refspec = rest[rest.length - 1] ?? "";
             const branch =
               refspec.replace(/^refs\/heads\//, "").split(":")[0] ?? "";
-            remote.branches.add(branch);
-            remote.pushed.push(branch);
+            resolvedRemote.branches.add(branch);
+            resolvedRemote.pushed.push(branch);
             const update = await runCommand(
               "git",
               ["-C", dir, "update-ref", `refs/remotes/origin/${branch}`, "HEAD"],
@@ -49,7 +53,7 @@ export function createFakeRemoteGit(
           }
           if (rest.includes("--delete")) {
             const branch = rest[rest.length - 1] ?? "";
-            if (!remote.branches.delete(branch)) {
+            if (!resolvedRemote.branches.delete(branch)) {
               return {
                 stdout: "",
                 stderr: "remote ref does not exist",
@@ -70,7 +74,7 @@ export function createFakeRemoteGit(
             /^refs\/heads\//,
             "",
           );
-          const line = remote.branches.has(branch)
+          const line = resolvedRemote.branches.has(branch)
             ? `0000000000000000000000000000000000000000\trefs/heads/${branch}\n`
             : "";
           return { stdout: line, stderr: "", exitCode: 0, timedOut: false };
@@ -79,5 +83,5 @@ export function createFakeRemoteGit(
       return runCommand(command, args, options);
     },
   });
-  return { git, remote };
+  return { git, remote: resolvedRemote };
 }
