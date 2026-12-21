@@ -116,6 +116,14 @@ function readNumber(
   return value;
 }
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value.charCodeAt(end - 1) === 47) {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
 function validateUrlLike(key: string, value: string): void {
   const urlLike = /^(https?:\/\/|ssh:\/\/|git@|file:\/\/|\/)/;
   if (!urlLike.test(value)) {
@@ -141,11 +149,9 @@ export function loadConfig(
   const targetRepoUrl = readString(env, "TARGET_REPO_URL");
   validateUrlLike("TARGET_REPO_URL", targetRepoUrl);
 
-  const sonarHostUrl = readString(
-    env,
-    "SONAR_HOST_URL",
-    "https://sonarcloud.io",
-  ).replace(/\/+$/, "");
+  const sonarHostUrl = stripTrailingSlashes(
+    readString(env, "SONAR_HOST_URL", "https://sonarcloud.io"),
+  );
   validateUrlLike("SONAR_HOST_URL", sonarHostUrl);
 
   const gateModeRaw = readString(env, "GATE_MODE", "pr");
@@ -157,11 +163,9 @@ export function loadConfig(
 
   const discordWebhookUrl = readString(env, "DISCORD_WEBHOOK_URL", "");
 
-  const githubApiUrl = readString(
-    env,
-    "GITHUB_API_URL",
-    "https://api.github.com",
-  ).replace(/\/+$/, "");
+  const githubApiUrl = stripTrailingSlashes(
+    readString(env, "GITHUB_API_URL", "https://api.github.com"),
+  );
   validateUrlLike("GITHUB_API_URL", githubApiUrl);
 
   const absPath = (value: string): string => resolve(baseDir, value);
