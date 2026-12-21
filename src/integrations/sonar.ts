@@ -197,6 +197,14 @@ export function describeRef(ref: SonarRef): string {
 const defaultSleep = (ms: number): Promise<void> =>
   new Promise((resolve) => setTimeout(resolve, ms));
 
+function stripTrailingSlashes(value: string): string {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === "/") {
+    end -= 1;
+  }
+  return value.slice(0, end);
+}
+
 export class SonarClient {
   private readonly hostUrl: string;
   private readonly token: string;
@@ -210,7 +218,7 @@ export class SonarClient {
   private readonly now: () => number;
 
   constructor(options: SonarClientOptions) {
-    this.hostUrl = options.hostUrl.replace(/\/+$/, "");
+    this.hostUrl = stripTrailingSlashes(options.hostUrl);
     this.token = options.token;
     this.organization = options.organization;
     this.projectKey = options.projectKey;
