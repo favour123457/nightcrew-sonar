@@ -64,7 +64,8 @@ export function readJsonFile<T>(filePath: string): T | undefined {
 export function safeFileName(key: string): string {
   const cleaned = key
     .replace(/[^A-Za-z0-9._-]+/g, "_")
-    .replace(/^_+|_+$/g, "");
+    .replace(/^_+/, "")
+    .replace(/_+$/, "");
   return cleaned.length > 0 ? cleaned : "issue";
 }
 
