@@ -1,0 +1,960 @@
+15:33:36 [Crew] night-crew starting (dryRun=false, night=false)
+15:33:36 [Crew] starting night run 2026-12-19 (dryRun=false, night=false)
+15:33:36 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+15:33:37 [Scout] fetched 13 open issue(s): 13 queued, 0 duplicate(s) dropped
+15:33:37 [Triage] AaKOYE3usHYeWLqgvFXQ safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+15:33:37 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+15:33:37 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+15:33:37 [Triage] AaKOYE3hsHYeWLqgvFXN needs you: severity CRITICAL is not low/medium (allowed: MINOR, MAJOR)
+15:33:37 [Triage] AaKOYE3hsHYeWLqgvFXO needs you: severity CRITICAL is not low/medium (allowed: MINOR, MAJOR)
+15:33:37 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+15:33:37 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+15:33:37 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+15:33:37 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+15:33:37 [Triage] AaKOYE4CsHYeWLqgvFXV needs you: issue type VULNERABILITY is not a bug or code smell
+15:33:37 [Triage] AaKOYE4CsHYeWLqgvFXW needs you: issue type VULNERABILITY is not a bug or code smell
+15:33:37 [Triage] AaKOYE4CsHYeWLqgvFXX needs you: issue type VULNERABILITY is not a bug or code smell
+15:33:37 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+15:33:37 [Triage] scored 13 issue(s): 8 safe, 5 need a human
+15:33:37 [Crew] step 1 of 6 (claim) started for AaKOYE3usHYeWLqgvFXQ
+15:33:37 [Crew] claimed AaKOYE3usHYeWLqgvFXQ (typescript:S8786, MAJOR) in src/integrations/github.ts
+15:33:37 [Crew] step 1 of 6 (claim) done for AaKOYE3usHYeWLqgvFXQ
+15:33:37 [Fixer] step 2 of 6 (branch) started for AaKOYE3usHYeWLqgvFXQ
+15:33:39 [Fixer] reused existing clone at /home/favour/nightcrew-sonar/var/clones/target
+15:33:39 [Fixer] AaKOYE3usHYeWLqgvFXQ: created branch night-crew/aakoye3ushyewlqgvfxq from origin/main
+15:33:39 [Fixer] step 2 of 6 (branch) done for AaKOYE3usHYeWLqgvFXQ
+15:33:39 [Fixer] step 3 of 6 (fix) started for AaKOYE3usHYeWLqgvFXQ
+15:33:39 [Fixer] AaKOYE3usHYeWLqgvFXQ: calling tirion headless on night-crew/aakoye3ushyewlqgvfxq
+15:34:20 [Fixer] AaKOYE3usHYeWLqgvFXQ: tirion finished in 41s (exit 0)
+15:34:20 [Fixer] AaKOYE3usHYeWLqgvFXQ: committed 5ad8b51cc044 touching src/integrations/github.ts
+15:34:20 [Fixer] step 3 of 6 (fix) done for AaKOYE3usHYeWLqgvFXQ
+15:34:20 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, MAX_FIXES_PER_NIGHT=1 already reached this night
+15:34:20 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, MAX_FIXES_PER_NIGHT=1 already reached this night
+15:34:20 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, MAX_FIXES_PER_NIGHT=1 already reached this night
+15:34:20 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, MAX_FIXES_PER_NIGHT=1 already reached this night
+15:34:20 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, MAX_FIXES_PER_NIGHT=1 already reached this night
+15:34:20 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, MAX_FIXES_PER_NIGHT=1 already reached this night
+15:34:20 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, MAX_FIXES_PER_NIGHT=1 already reached this night
+15:34:20 [Gatekeeper] picked up again from step 4 of 6 for AaKOYE3usHYeWLqgvFXQ
+15:34:20 [Gatekeeper] step 4 of 6 (test) started for AaKOYE3usHYeWLqgvFXQ
+15:34:20 [Gatekeeper] AaKOYE3usHYeWLqgvFXQ: running target tests: npm test
+15:34:56 [Gatekeeper] AaKOYE3usHYeWLqgvFXQ: target tests passed in 37s
+15:34:56 [Gatekeeper] step 4 of 6 (test) done for AaKOYE3usHYeWLqgvFXQ
+15:34:56 [Gatekeeper] step 5 of 6 (publish) started for AaKOYE3usHYeWLqgvFXQ
+15:34:56 [Gatekeeper] AaKOYE3usHYeWLqgvFXQ: about to push branch night-crew/aakoye3ushyewlqgvfxq to repo https://github.com/favour123457/nightcrew-sonar; waiting for confirmation
+15:35:39 [Gatekeeper] AaKOYE3usHYeWLqgvFXQ: pushed branch night-crew/aakoye3ushyewlqgvfxq to origin
+15:35:39 [Gatekeeper] step 5 of 6 (publish) done for AaKOYE3usHYeWLqgvFXQ
+15:35:39 [Gatekeeper] step 6 of 6 (pull-request) started for AaKOYE3usHYeWLqgvFXQ
+15:35:42 [Gatekeeper] AaKOYE3usHYeWLqgvFXQ: opened draft PR #2 (https://github.com/favour123457/nightcrew-sonar/pull/2)
+15:35:42 [Gatekeeper] AaKOYE3usHYeWLqgvFXQ: waiting for SonarQube analysis of PR #2
+15:36:18 [Gatekeeper] AaKOYE3usHYeWLqgvFXQ: tests passed and quality gate OK; marked PR #2 ready for review
+15:36:18 [Gatekeeper] step 6 of 6 (pull-request) done for AaKOYE3usHYeWLqgvFXQ
+15:36:18 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+15:36:18 [Crew] cycle 1 finished: 13 queued, 8 safe, 5 need a human
+15:36:18 [Crew] heartbeat: cycle 1 done at 2026-12-19T15:36:18.545Z; 0 active job(s), 1 tracked
+15:36:18 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+15:36:18 [Reporter] DISCORD_WEBHOOK_URL not set; skipped Discord post
+15:36:18 [Crew] night run 2026-12-19 finished after 1 cycle(s)
+15:36:18 [Crew] morning report: /home/favour/nightcrew-sonar/runs/morning-report.md
+02:20:03 [Crew] night-crew starting (dryRun=false, night=true)
+02:20:03 [Crew] starting night run 2026-12-21 (dryRun=false, night=true)
+02:20:03 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+02:20:09 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+02:20:09 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+02:20:09 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+02:20:09 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+02:20:09 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+02:20:09 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+02:20:09 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+02:20:09 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+02:20:09 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+02:20:09 [Crew] step 1 of 6 (claim) started for AaKOYE3usHYeWLqgvFXR
+02:20:09 [Crew] claimed AaKOYE3usHYeWLqgvFXR (typescript:S8786, MAJOR) in src/integrations/github.ts
+02:20:09 [Crew] step 1 of 6 (claim) done for AaKOYE3usHYeWLqgvFXR
+02:20:09 [Fixer] step 2 of 6 (branch) started for AaKOYE3usHYeWLqgvFXR
+02:20:12 [Fixer] reused existing clone at /home/favour/nightcrew-sonar/var/clones/target
+02:20:12 [Fixer] AaKOYE3usHYeWLqgvFXR: created branch night-crew/aakoye3ushyewlqgvfxr from origin/main
+02:20:12 [Fixer] step 2 of 6 (branch) done for AaKOYE3usHYeWLqgvFXR
+02:20:12 [Fixer] step 3 of 6 (fix) started for AaKOYE3usHYeWLqgvFXR
+02:20:12 [Fixer] AaKOYE3usHYeWLqgvFXR: calling tirion headless on night-crew/aakoye3ushyewlqgvfxr
+02:20:59 [Fixer] AaKOYE3usHYeWLqgvFXR: tirion finished in 48s (exit 0)
+02:21:00 [Fixer] AaKOYE3usHYeWLqgvFXR: committed 189bb739e7b4 touching src/integrations/github.ts
+02:21:00 [Fixer] step 3 of 6 (fix) done for AaKOYE3usHYeWLqgvFXR
+02:21:00 [Crew] step 1 of 6 (claim) started for AaKOYE30sHYeWLqgvFXT
+02:21:00 [Crew] claimed AaKOYE30sHYeWLqgvFXT (typescript:S8786, MAJOR) in src/config.ts
+02:21:00 [Crew] step 1 of 6 (claim) done for AaKOYE30sHYeWLqgvFXT
+02:21:00 [Fixer] step 2 of 6 (branch) started for AaKOYE30sHYeWLqgvFXT
+02:21:01 [Fixer] reused existing clone at /home/favour/nightcrew-sonar/var/clones/target
+02:21:01 [Fixer] AaKOYE30sHYeWLqgvFXT: created branch night-crew/aakoye30shyewlqgvfxt from origin/main
+02:21:01 [Fixer] step 2 of 6 (branch) done for AaKOYE30sHYeWLqgvFXT
+02:21:01 [Fixer] step 3 of 6 (fix) started for AaKOYE30sHYeWLqgvFXT
+02:21:01 [Fixer] AaKOYE30sHYeWLqgvFXT: calling tirion headless on night-crew/aakoye30shyewlqgvfxt
+02:21:37 [Fixer] AaKOYE30sHYeWLqgvFXT: tirion finished in 36s (exit 0)
+02:21:38 [Fixer] AaKOYE30sHYeWLqgvFXT: committed a2264c9ed499 touching src/config.ts
+02:21:38 [Fixer] step 3 of 6 (fix) done for AaKOYE30sHYeWLqgvFXT
+02:21:38 [Crew] step 1 of 6 (claim) started for AaKOYE37sHYeWLqgvFXU
+02:21:38 [Crew] claimed AaKOYE37sHYeWLqgvFXU (typescript:S7737, MINOR) in tests/helpers/fake-remote.ts
+02:21:38 [Crew] step 1 of 6 (claim) done for AaKOYE37sHYeWLqgvFXU
+02:21:38 [Fixer] step 2 of 6 (branch) started for AaKOYE37sHYeWLqgvFXU
+02:21:39 [Fixer] reused existing clone at /home/favour/nightcrew-sonar/var/clones/target
+02:21:39 [Fixer] AaKOYE37sHYeWLqgvFXU: created branch night-crew/aakoye37shyewlqgvfxu from origin/main
+02:21:39 [Fixer] step 2 of 6 (branch) done for AaKOYE37sHYeWLqgvFXU
+02:21:39 [Fixer] step 3 of 6 (fix) started for AaKOYE37sHYeWLqgvFXU
+02:21:39 [Fixer] AaKOYE37sHYeWLqgvFXU: calling tirion headless on night-crew/aakoye37shyewlqgvfxu
+02:22:15 [Fixer] AaKOYE37sHYeWLqgvFXU: tirion finished in 35s (exit 0)
+02:22:15 [Fixer] AaKOYE37sHYeWLqgvFXU: committed 42ec73160c72 touching tests/helpers/fake-remote.ts
+02:22:15 [Fixer] step 3 of 6 (fix) done for AaKOYE37sHYeWLqgvFXU
+02:22:15 [Crew] step 1 of 6 (claim) started for AaKOYE3asHYeWLqgvFXM
+02:22:15 [Crew] claimed AaKOYE3asHYeWLqgvFXM (typescript:S8786, MAJOR) in src/state/steps.ts
+02:22:15 [Crew] step 1 of 6 (claim) done for AaKOYE3asHYeWLqgvFXM
+02:22:15 [Fixer] step 2 of 6 (branch) started for AaKOYE3asHYeWLqgvFXM
+02:22:16 [Fixer] reused existing clone at /home/favour/nightcrew-sonar/var/clones/target
+02:22:16 [Fixer] AaKOYE3asHYeWLqgvFXM: created branch night-crew/aakoye3ashyewlqgvfxm from origin/main
+02:22:16 [Fixer] step 2 of 6 (branch) done for AaKOYE3asHYeWLqgvFXM
+02:22:16 [Fixer] step 3 of 6 (fix) started for AaKOYE3asHYeWLqgvFXM
+02:22:16 [Fixer] AaKOYE3asHYeWLqgvFXM: calling tirion headless on night-crew/aakoye3ashyewlqgvfxm
+02:22:48 [Fixer] AaKOYE3asHYeWLqgvFXM: tirion finished in 32s (exit 0)
+02:22:48 [Fixer] AaKOYE3asHYeWLqgvFXM: committed ee3c1e1758d5 touching src/state/steps.ts
+02:22:48 [Fixer] step 3 of 6 (fix) done for AaKOYE3asHYeWLqgvFXM
+02:22:48 [Crew] step 1 of 6 (claim) started for AaKOYE18sHYeWLqgvFXL
+02:22:48 [Crew] claimed AaKOYE18sHYeWLqgvFXL (typescript:S8786, MAJOR) in src/state/store.ts
+02:22:48 [Crew] step 1 of 6 (claim) done for AaKOYE18sHYeWLqgvFXL
+02:22:48 [Fixer] step 2 of 6 (branch) started for AaKOYE18sHYeWLqgvFXL
+02:22:49 [Fixer] reused existing clone at /home/favour/nightcrew-sonar/var/clones/target
+02:22:49 [Fixer] AaKOYE18sHYeWLqgvFXL: created branch night-crew/aakoye18shyewlqgvfxl from origin/main
+02:22:49 [Fixer] step 2 of 6 (branch) done for AaKOYE18sHYeWLqgvFXL
+02:22:49 [Fixer] step 3 of 6 (fix) started for AaKOYE18sHYeWLqgvFXL
+02:22:49 [Fixer] AaKOYE18sHYeWLqgvFXL: calling tirion headless on night-crew/aakoye18shyewlqgvfxl
+02:23:34 [Fixer] AaKOYE18sHYeWLqgvFXL: tirion finished in 45s (exit 0)
+02:23:34 [Fixer] AaKOYE18sHYeWLqgvFXL: committed e01e14b75593 touching src/state/store.ts
+02:23:34 [Fixer] step 3 of 6 (fix) done for AaKOYE18sHYeWLqgvFXL
+02:23:34 [Crew] step 1 of 6 (claim) started for AaKOYE3osHYeWLqgvFXP
+02:23:34 [Crew] claimed AaKOYE3osHYeWLqgvFXP (typescript:S8786, MAJOR) in src/integrations/sonar.ts
+02:23:34 [Crew] step 1 of 6 (claim) done for AaKOYE3osHYeWLqgvFXP
+02:23:34 [Fixer] step 2 of 6 (branch) started for AaKOYE3osHYeWLqgvFXP
+02:23:36 [Fixer] reused existing clone at /home/favour/nightcrew-sonar/var/clones/target
+02:23:36 [Fixer] AaKOYE3osHYeWLqgvFXP: created branch night-crew/aakoye3oshyewlqgvfxp from origin/main
+02:23:36 [Fixer] step 2 of 6 (branch) done for AaKOYE3osHYeWLqgvFXP
+02:23:36 [Fixer] step 3 of 6 (fix) started for AaKOYE3osHYeWLqgvFXP
+02:23:36 [Fixer] AaKOYE3osHYeWLqgvFXP: calling tirion headless on night-crew/aakoye3oshyewlqgvfxp
+02:24:02 [Fixer] AaKOYE3osHYeWLqgvFXP: tirion finished in 27s (exit 0)
+02:24:02 [Fixer] AaKOYE3osHYeWLqgvFXP: committed b3fa16b3471d touching src/integrations/sonar.ts
+02:24:02 [Fixer] step 3 of 6 (fix) done for AaKOYE3osHYeWLqgvFXP
+02:24:02 [Crew] step 1 of 6 (claim) started for AaKOYE30sHYeWLqgvFXS
+02:24:02 [Crew] claimed AaKOYE30sHYeWLqgvFXS (typescript:S8786, MAJOR) in src/config.ts
+02:24:02 [Crew] step 1 of 6 (claim) done for AaKOYE30sHYeWLqgvFXS
+02:24:02 [Fixer] step 2 of 6 (branch) started for AaKOYE30sHYeWLqgvFXS
+02:24:04 [Fixer] reused existing clone at /home/favour/nightcrew-sonar/var/clones/target
+02:24:04 [Fixer] AaKOYE30sHYeWLqgvFXS: created branch night-crew/aakoye30shyewlqgvfxs from origin/main
+02:24:04 [Fixer] step 2 of 6 (branch) done for AaKOYE30sHYeWLqgvFXS
+02:24:04 [Fixer] step 3 of 6 (fix) started for AaKOYE30sHYeWLqgvFXS
+02:24:04 [Fixer] AaKOYE30sHYeWLqgvFXS: calling tirion headless on night-crew/aakoye30shyewlqgvfxs
+02:24:25 [Fixer] AaKOYE30sHYeWLqgvFXS: tirion finished in 21s (exit 0)
+02:24:25 [Fixer] AaKOYE30sHYeWLqgvFXS: committed bcf58542adcc touching src/config.ts
+02:24:25 [Fixer] step 3 of 6 (fix) done for AaKOYE30sHYeWLqgvFXS
+02:24:25 [Gatekeeper] picked up again from step 4 of 6 for AaKOYE3usHYeWLqgvFXR
+02:24:25 [Gatekeeper] step 4 of 6 (test) started for AaKOYE3usHYeWLqgvFXR
+02:24:25 [Gatekeeper] AaKOYE3usHYeWLqgvFXR: running target tests: npm test
+02:24:41 [Gatekeeper] AaKOYE3usHYeWLqgvFXR: target tests passed in 15s
+02:24:41 [Gatekeeper] step 4 of 6 (test) done for AaKOYE3usHYeWLqgvFXR
+02:24:41 [Gatekeeper] step 5 of 6 (publish) started for AaKOYE3usHYeWLqgvFXR
+02:24:41 [Gatekeeper] AaKOYE3usHYeWLqgvFXR: about to push branch night-crew/aakoye3ushyewlqgvfxr to repo https://github.com/favour123457/nightcrew-sonar; waiting for confirmation
+02:24:51 [Gatekeeper] AaKOYE3usHYeWLqgvFXR: pushed branch night-crew/aakoye3ushyewlqgvfxr to origin
+02:24:51 [Gatekeeper] step 5 of 6 (publish) done for AaKOYE3usHYeWLqgvFXR
+02:24:51 [Gatekeeper] step 6 of 6 (pull-request) started for AaKOYE3usHYeWLqgvFXR
+02:24:54 [Gatekeeper] AaKOYE3usHYeWLqgvFXR: opened draft PR #3 (https://github.com/favour123457/nightcrew-sonar/pull/3)
+02:24:54 [Gatekeeper] AaKOYE3usHYeWLqgvFXR: waiting for SonarQube analysis of PR #3
+02:25:33 [Gatekeeper] AaKOYE3usHYeWLqgvFXR: tests passed and quality gate OK; marked PR #3 ready for review
+02:25:33 [Gatekeeper] step 6 of 6 (pull-request) done for AaKOYE3usHYeWLqgvFXR
+02:25:34 [Gatekeeper] picked up again from step 4 of 6 for AaKOYE30sHYeWLqgvFXT
+02:25:34 [Gatekeeper] step 4 of 6 (test) started for AaKOYE30sHYeWLqgvFXT
+02:25:34 [Gatekeeper] AaKOYE30sHYeWLqgvFXT: running target tests: npm test
+02:25:54 [Gatekeeper] AaKOYE30sHYeWLqgvFXT: target tests passed in 21s
+02:25:54 [Gatekeeper] step 4 of 6 (test) done for AaKOYE30sHYeWLqgvFXT
+02:25:54 [Gatekeeper] step 5 of 6 (publish) started for AaKOYE30sHYeWLqgvFXT
+02:25:54 [Gatekeeper] AaKOYE30sHYeWLqgvFXT: about to push branch night-crew/aakoye30shyewlqgvfxt to repo https://github.com/favour123457/nightcrew-sonar; waiting for confirmation
+02:28:50 [Gatekeeper] AaKOYE30sHYeWLqgvFXT: pushed branch night-crew/aakoye30shyewlqgvfxt to origin
+02:28:50 [Gatekeeper] step 5 of 6 (publish) done for AaKOYE30sHYeWLqgvFXT
+02:28:50 [Gatekeeper] step 6 of 6 (pull-request) started for AaKOYE30sHYeWLqgvFXT
+02:28:53 [Gatekeeper] AaKOYE30sHYeWLqgvFXT: opened draft PR #4 (https://github.com/favour123457/nightcrew-sonar/pull/4)
+02:28:53 [Gatekeeper] AaKOYE30sHYeWLqgvFXT: waiting for SonarQube analysis of PR #4
+02:29:22 [Gatekeeper] AaKOYE30sHYeWLqgvFXT: tests passed and quality gate OK; marked PR #4 ready for review
+02:29:22 [Gatekeeper] step 6 of 6 (pull-request) done for AaKOYE30sHYeWLqgvFXT
+02:29:22 [Gatekeeper] picked up again from step 4 of 6 for AaKOYE37sHYeWLqgvFXU
+02:29:22 [Gatekeeper] step 4 of 6 (test) started for AaKOYE37sHYeWLqgvFXU
+02:29:22 [Gatekeeper] AaKOYE37sHYeWLqgvFXU: running target tests: npm test
+02:29:40 [Gatekeeper] AaKOYE37sHYeWLqgvFXU: target tests passed in 18s
+02:29:40 [Gatekeeper] step 4 of 6 (test) done for AaKOYE37sHYeWLqgvFXU
+02:29:40 [Gatekeeper] step 5 of 6 (publish) started for AaKOYE37sHYeWLqgvFXU
+02:29:40 [Gatekeeper] AaKOYE37sHYeWLqgvFXU: about to push branch night-crew/aakoye37shyewlqgvfxu to repo https://github.com/favour123457/nightcrew-sonar; waiting for confirmation
+02:32:41 [Gatekeeper] AaKOYE37sHYeWLqgvFXU: pushed branch night-crew/aakoye37shyewlqgvfxu to origin
+02:32:41 [Gatekeeper] step 5 of 6 (publish) done for AaKOYE37sHYeWLqgvFXU
+02:32:41 [Gatekeeper] step 6 of 6 (pull-request) started for AaKOYE37sHYeWLqgvFXU
+02:32:44 [Gatekeeper] AaKOYE37sHYeWLqgvFXU: opened draft PR #5 (https://github.com/favour123457/nightcrew-sonar/pull/5)
+02:32:44 [Gatekeeper] AaKOYE37sHYeWLqgvFXU: waiting for SonarQube analysis of PR #5
+02:33:27 [Gatekeeper] AaKOYE37sHYeWLqgvFXU: tests passed and quality gate OK; marked PR #5 ready for review
+02:33:27 [Gatekeeper] step 6 of 6 (pull-request) done for AaKOYE37sHYeWLqgvFXU
+02:33:27 [Gatekeeper] picked up again from step 4 of 6 for AaKOYE3asHYeWLqgvFXM
+02:33:27 [Gatekeeper] step 4 of 6 (test) started for AaKOYE3asHYeWLqgvFXM
+02:33:27 [Gatekeeper] AaKOYE3asHYeWLqgvFXM: running target tests: npm test
+02:33:43 [Gatekeeper] AaKOYE3asHYeWLqgvFXM: target tests passed in 16s
+02:33:43 [Gatekeeper] step 4 of 6 (test) done for AaKOYE3asHYeWLqgvFXM
+02:33:43 [Gatekeeper] step 5 of 6 (publish) started for AaKOYE3asHYeWLqgvFXM
+02:33:43 [Gatekeeper] AaKOYE3asHYeWLqgvFXM: about to push branch night-crew/aakoye3ashyewlqgvfxm to repo https://github.com/favour123457/nightcrew-sonar; waiting for confirmation
+02:34:27 [Gatekeeper] AaKOYE3asHYeWLqgvFXM: pushed branch night-crew/aakoye3ashyewlqgvfxm to origin
+02:34:27 [Gatekeeper] step 5 of 6 (publish) done for AaKOYE3asHYeWLqgvFXM
+02:34:27 [Gatekeeper] step 6 of 6 (pull-request) started for AaKOYE3asHYeWLqgvFXM
+02:34:29 [Gatekeeper] AaKOYE3asHYeWLqgvFXM: opened draft PR #6 (https://github.com/favour123457/nightcrew-sonar/pull/6)
+02:34:29 [Gatekeeper] AaKOYE3asHYeWLqgvFXM: waiting for SonarQube analysis of PR #6
+02:34:57 [Gatekeeper] AaKOYE3asHYeWLqgvFXM: tests passed and quality gate OK; marked PR #6 ready for review
+02:34:57 [Gatekeeper] step 6 of 6 (pull-request) done for AaKOYE3asHYeWLqgvFXM
+02:34:57 [Gatekeeper] picked up again from step 4 of 6 for AaKOYE18sHYeWLqgvFXL
+02:34:57 [Gatekeeper] step 4 of 6 (test) started for AaKOYE18sHYeWLqgvFXL
+02:34:57 [Gatekeeper] AaKOYE18sHYeWLqgvFXL: running target tests: npm test
+02:35:25 [Gatekeeper] AaKOYE18sHYeWLqgvFXL: target tests passed in 28s
+02:35:25 [Gatekeeper] step 4 of 6 (test) done for AaKOYE18sHYeWLqgvFXL
+02:35:25 [Gatekeeper] step 5 of 6 (publish) started for AaKOYE18sHYeWLqgvFXL
+02:35:25 [Gatekeeper] AaKOYE18sHYeWLqgvFXL: about to push branch night-crew/aakoye18shyewlqgvfxl to repo https://github.com/favour123457/nightcrew-sonar; waiting for confirmation
+02:36:08 [Gatekeeper] AaKOYE18sHYeWLqgvFXL: pushed branch night-crew/aakoye18shyewlqgvfxl to origin
+02:36:08 [Gatekeeper] step 5 of 6 (publish) done for AaKOYE18sHYeWLqgvFXL
+02:36:08 [Gatekeeper] step 6 of 6 (pull-request) started for AaKOYE18sHYeWLqgvFXL
+02:36:10 [Gatekeeper] AaKOYE18sHYeWLqgvFXL: opened draft PR #7 (https://github.com/favour123457/nightcrew-sonar/pull/7)
+02:36:10 [Gatekeeper] AaKOYE18sHYeWLqgvFXL: waiting for SonarQube analysis of PR #7
+02:36:50 [Gatekeeper] AaKOYE18sHYeWLqgvFXL: closed PR #7
+02:36:53 [Gatekeeper] AaKOYE18sHYeWLqgvFXL: deleted remote branch night-crew/aakoye18shyewlqgvfxl
+02:36:53 [Gatekeeper] job AaKOYE18sHYeWLqgvFXL discarded: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+02:36:53 [Gatekeeper] picked up again from step 4 of 6 for AaKOYE3osHYeWLqgvFXP
+02:36:53 [Gatekeeper] step 4 of 6 (test) started for AaKOYE3osHYeWLqgvFXP
+02:36:53 [Gatekeeper] AaKOYE3osHYeWLqgvFXP: running target tests: npm test
+02:37:14 [Gatekeeper] AaKOYE3osHYeWLqgvFXP: target tests passed in 20s
+02:37:14 [Gatekeeper] step 4 of 6 (test) done for AaKOYE3osHYeWLqgvFXP
+02:37:14 [Gatekeeper] step 5 of 6 (publish) started for AaKOYE3osHYeWLqgvFXP
+02:37:14 [Gatekeeper] AaKOYE3osHYeWLqgvFXP: about to push branch night-crew/aakoye3oshyewlqgvfxp to repo https://github.com/favour123457/nightcrew-sonar; waiting for confirmation
+02:37:19 [Gatekeeper] AaKOYE3osHYeWLqgvFXP: pushed branch night-crew/aakoye3oshyewlqgvfxp to origin
+02:37:19 [Gatekeeper] step 5 of 6 (publish) done for AaKOYE3osHYeWLqgvFXP
+02:37:19 [Gatekeeper] step 6 of 6 (pull-request) started for AaKOYE3osHYeWLqgvFXP
+02:37:22 [Gatekeeper] AaKOYE3osHYeWLqgvFXP: opened draft PR #8 (https://github.com/favour123457/nightcrew-sonar/pull/8)
+02:37:22 [Gatekeeper] AaKOYE3osHYeWLqgvFXP: waiting for SonarQube analysis of PR #8
+02:38:01 [Gatekeeper] AaKOYE3osHYeWLqgvFXP: tests passed and quality gate OK; marked PR #8 ready for review
+02:38:01 [Gatekeeper] step 6 of 6 (pull-request) done for AaKOYE3osHYeWLqgvFXP
+02:38:01 [Gatekeeper] picked up again from step 4 of 6 for AaKOYE30sHYeWLqgvFXS
+02:38:01 [Gatekeeper] step 4 of 6 (test) started for AaKOYE30sHYeWLqgvFXS
+02:38:01 [Gatekeeper] AaKOYE30sHYeWLqgvFXS: running target tests: npm test
+02:38:18 [Gatekeeper] AaKOYE30sHYeWLqgvFXS: target tests passed in 18s
+02:38:18 [Gatekeeper] step 4 of 6 (test) done for AaKOYE30sHYeWLqgvFXS
+02:38:18 [Gatekeeper] step 5 of 6 (publish) started for AaKOYE30sHYeWLqgvFXS
+02:38:19 [Gatekeeper] AaKOYE30sHYeWLqgvFXS: about to push branch night-crew/aakoye30shyewlqgvfxs to repo https://github.com/favour123457/nightcrew-sonar; waiting for confirmation
+02:42:08 [Gatekeeper] AaKOYE30sHYeWLqgvFXS: pushed branch night-crew/aakoye30shyewlqgvfxs to origin
+02:42:08 [Gatekeeper] step 5 of 6 (publish) done for AaKOYE30sHYeWLqgvFXS
+02:42:08 [Gatekeeper] step 6 of 6 (pull-request) started for AaKOYE30sHYeWLqgvFXS
+02:42:11 [Gatekeeper] AaKOYE30sHYeWLqgvFXS: opened draft PR #9 (https://github.com/favour123457/nightcrew-sonar/pull/9)
+02:42:11 [Gatekeeper] AaKOYE30sHYeWLqgvFXS: waiting for SonarQube analysis of PR #9
+02:42:41 [Gatekeeper] AaKOYE30sHYeWLqgvFXS: tests passed and quality gate OK; marked PR #9 ready for review
+02:42:41 [Gatekeeper] step 6 of 6 (pull-request) done for AaKOYE30sHYeWLqgvFXS
+02:42:41 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+02:42:41 [Crew] cycle 1 finished: 7 queued, 7 safe, 0 need a human
+02:42:41 [Crew] heartbeat: cycle 1 done at 2026-12-21T02:42:41.938Z; 0 active job(s), 8 tracked
+02:42:41 [Crew] sleeping 15 minute(s) until the next cycle
+02:57:42 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+02:57:48 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+02:57:48 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+02:57:48 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+02:57:48 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+02:57:48 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+02:57:48 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+02:57:48 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+02:57:48 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+02:57:48 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+02:57:48 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+02:57:48 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+02:57:48 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+02:57:48 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+02:57:48 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+02:57:48 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+02:57:48 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+02:57:48 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+02:57:48 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+02:57:48 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+02:57:48 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+02:57:48 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+02:57:48 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+02:57:48 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+02:57:48 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+02:57:48 [Crew] cycle 2 finished: 7 queued, 7 safe, 0 need a human
+02:57:48 [Crew] heartbeat: cycle 2 done at 2026-12-21T02:57:48.207Z; 0 active job(s), 8 tracked
+02:57:48 [Crew] sleeping 15 minute(s) until the next cycle
+03:12:48 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+03:12:54 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+03:12:54 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+03:12:54 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+03:12:54 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+03:12:54 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+03:12:54 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+03:12:54 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+03:12:54 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+03:12:54 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+03:12:54 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+03:12:54 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+03:12:54 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+03:12:54 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+03:12:54 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+03:12:54 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+03:12:54 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+03:12:54 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+03:12:54 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+03:12:54 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+03:12:54 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+03:12:54 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+03:12:54 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+03:12:54 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+03:12:54 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+03:12:54 [Crew] cycle 3 finished: 7 queued, 7 safe, 0 need a human
+03:12:54 [Crew] heartbeat: cycle 3 done at 2026-12-21T03:12:54.426Z; 0 active job(s), 8 tracked
+03:12:54 [Crew] sleeping 15 minute(s) until the next cycle
+03:27:54 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+03:28:00 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+03:28:00 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+03:28:00 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+03:28:00 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+03:28:00 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+03:28:00 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+03:28:00 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+03:28:00 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+03:28:00 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+03:28:00 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+03:28:00 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+03:28:00 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+03:28:00 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+03:28:00 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+03:28:00 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+03:28:00 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+03:28:00 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+03:28:00 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+03:28:00 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+03:28:00 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+03:28:00 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+03:28:00 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+03:28:00 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+03:28:00 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+03:28:00 [Crew] cycle 4 finished: 7 queued, 7 safe, 0 need a human
+03:28:00 [Crew] heartbeat: cycle 4 done at 2026-12-21T03:28:00.518Z; 0 active job(s), 8 tracked
+03:28:00 [Crew] sleeping 15 minute(s) until the next cycle
+03:43:00 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+03:43:06 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+03:43:06 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+03:43:06 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+03:43:06 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+03:43:06 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+03:43:06 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+03:43:06 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+03:43:06 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+03:43:06 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+03:43:06 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+03:43:06 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+03:43:06 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+03:43:06 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+03:43:06 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+03:43:06 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+03:43:06 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+03:43:06 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+03:43:06 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+03:43:06 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+03:43:06 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+03:43:06 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+03:43:06 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+03:43:06 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+03:43:06 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+03:43:06 [Crew] cycle 5 finished: 7 queued, 7 safe, 0 need a human
+03:43:06 [Crew] heartbeat: cycle 5 done at 2026-12-21T03:43:06.406Z; 0 active job(s), 8 tracked
+03:43:06 [Crew] sleeping 15 minute(s) until the next cycle
+03:58:06 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+03:58:12 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+03:58:12 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+03:58:12 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+03:58:12 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+03:58:12 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+03:58:12 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+03:58:12 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+03:58:12 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+03:58:12 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+03:58:12 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+03:58:12 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+03:58:12 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+03:58:12 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+03:58:12 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+03:58:12 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+03:58:12 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+03:58:12 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+03:58:12 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+03:58:12 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+03:58:12 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+03:58:12 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+03:58:12 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+03:58:12 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+03:58:12 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+03:58:12 [Crew] cycle 6 finished: 7 queued, 7 safe, 0 need a human
+03:58:12 [Crew] heartbeat: cycle 6 done at 2026-12-21T03:58:12.456Z; 0 active job(s), 8 tracked
+03:58:12 [Crew] sleeping 15 minute(s) until the next cycle
+04:13:12 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+04:13:18 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+04:13:18 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+04:13:18 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+04:13:18 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+04:13:18 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+04:13:18 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+04:13:18 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+04:13:18 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+04:13:18 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+04:13:18 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+04:13:18 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+04:13:18 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+04:13:18 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+04:13:18 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+04:13:18 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+04:13:18 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+04:13:18 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+04:13:18 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+04:13:18 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+04:13:18 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+04:13:18 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+04:13:18 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+04:13:18 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+04:13:18 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+04:13:18 [Crew] cycle 7 finished: 7 queued, 7 safe, 0 need a human
+04:13:18 [Crew] heartbeat: cycle 7 done at 2026-12-21T04:13:18.309Z; 0 active job(s), 8 tracked
+04:13:18 [Crew] sleeping 15 minute(s) until the next cycle
+04:28:18 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+04:28:24 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+04:28:24 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+04:28:24 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+04:28:24 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+04:28:24 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+04:28:24 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+04:28:24 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+04:28:24 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+04:28:24 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+04:28:24 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+04:28:24 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+04:28:24 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+04:28:24 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+04:28:24 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+04:28:24 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+04:28:24 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+04:28:24 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+04:28:24 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+04:28:24 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+04:28:24 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+04:28:24 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+04:28:24 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+04:28:24 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+04:28:24 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+04:28:24 [Crew] cycle 8 finished: 7 queued, 7 safe, 0 need a human
+04:28:24 [Crew] heartbeat: cycle 8 done at 2026-12-21T04:28:24.434Z; 0 active job(s), 8 tracked
+04:28:24 [Crew] sleeping 15 minute(s) until the next cycle
+04:43:24 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+04:43:30 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+04:43:30 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+04:43:30 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+04:43:30 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+04:43:30 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+04:43:30 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+04:43:30 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+04:43:30 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+04:43:30 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+04:43:30 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+04:43:30 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+04:43:30 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+04:43:30 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+04:43:30 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+04:43:30 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+04:43:30 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+04:43:30 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+04:43:30 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+04:43:30 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+04:43:30 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+04:43:30 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+04:43:30 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+04:43:30 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+04:43:30 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+04:43:30 [Crew] cycle 9 finished: 7 queued, 7 safe, 0 need a human
+04:43:30 [Crew] heartbeat: cycle 9 done at 2026-12-21T04:43:30.333Z; 0 active job(s), 8 tracked
+04:43:30 [Crew] sleeping 15 minute(s) until the next cycle
+04:58:30 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+04:58:36 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+04:58:36 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+04:58:36 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+04:58:36 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+04:58:36 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+04:58:36 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+04:58:36 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+04:58:36 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+04:58:36 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+04:58:36 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+04:58:36 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+04:58:36 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+04:58:36 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+04:58:36 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+04:58:36 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+04:58:36 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+04:58:36 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+04:58:36 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+04:58:36 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+04:58:36 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+04:58:36 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+04:58:36 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+04:58:36 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+04:58:36 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+04:58:36 [Crew] cycle 10 finished: 7 queued, 7 safe, 0 need a human
+04:58:36 [Crew] heartbeat: cycle 10 done at 2026-12-21T04:58:36.386Z; 0 active job(s), 8 tracked
+04:58:36 [Crew] sleeping 15 minute(s) until the next cycle
+05:13:36 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+05:13:42 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+05:13:42 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+05:13:42 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+05:13:42 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+05:13:42 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+05:13:42 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+05:13:42 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+05:13:42 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+05:13:42 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+05:13:42 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+05:13:42 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+05:13:42 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+05:13:42 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+05:13:42 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+05:13:42 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+05:13:42 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+05:13:42 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+05:13:42 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+05:13:42 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+05:13:42 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+05:13:42 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+05:13:42 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+05:13:42 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+05:13:42 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+05:13:42 [Crew] cycle 11 finished: 7 queued, 7 safe, 0 need a human
+05:13:42 [Crew] heartbeat: cycle 11 done at 2026-12-21T05:13:42.755Z; 0 active job(s), 8 tracked
+05:13:42 [Crew] sleeping 15 minute(s) until the next cycle
+05:28:42 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+05:28:48 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+05:28:48 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+05:28:48 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+05:28:48 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+05:28:48 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+05:28:48 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+05:28:48 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+05:28:48 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+05:28:48 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+05:28:48 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+05:28:48 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+05:28:48 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+05:28:48 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+05:28:48 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+05:28:48 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+05:28:48 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+05:28:48 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+05:28:48 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+05:28:48 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+05:28:48 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+05:28:48 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+05:28:48 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+05:28:48 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+05:28:48 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+05:28:48 [Crew] cycle 12 finished: 7 queued, 7 safe, 0 need a human
+05:28:48 [Crew] heartbeat: cycle 12 done at 2026-12-21T05:28:48.612Z; 0 active job(s), 8 tracked
+05:28:48 [Crew] sleeping 15 minute(s) until the next cycle
+05:43:48 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+05:43:55 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+05:43:55 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+05:43:55 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+05:43:55 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+05:43:55 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+05:43:55 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+05:43:55 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+05:43:55 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+05:43:55 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+05:43:55 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+05:43:55 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+05:43:55 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+05:43:55 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+05:43:55 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+05:43:55 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+05:43:55 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+05:43:55 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+05:43:55 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+05:43:55 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+05:43:55 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+05:43:55 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+05:43:55 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+05:43:55 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+05:43:55 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+05:43:55 [Crew] cycle 13 finished: 7 queued, 7 safe, 0 need a human
+05:43:55 [Crew] heartbeat: cycle 13 done at 2026-12-21T05:43:55.057Z; 0 active job(s), 8 tracked
+05:43:55 [Crew] sleeping 15 minute(s) until the next cycle
+05:58:55 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+05:59:00 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+05:59:00 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+05:59:00 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+05:59:00 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+05:59:00 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+05:59:00 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+05:59:00 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+05:59:00 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+05:59:00 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+05:59:00 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+05:59:00 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+05:59:00 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+05:59:00 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+05:59:00 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+05:59:00 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+05:59:00 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+05:59:00 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+05:59:00 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+05:59:00 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+05:59:00 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+05:59:00 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+05:59:00 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+05:59:00 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+05:59:00 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+05:59:00 [Crew] cycle 14 finished: 7 queued, 7 safe, 0 need a human
+05:59:00 [Crew] heartbeat: cycle 14 done at 2026-12-21T05:59:00.949Z; 0 active job(s), 8 tracked
+05:59:00 [Crew] sleeping 15 minute(s) until the next cycle
+06:14:01 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+06:14:07 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+06:14:07 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+06:14:07 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+06:14:07 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+06:14:07 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+06:14:07 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+06:14:07 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+06:14:07 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+06:14:07 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+06:14:07 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+06:14:07 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+06:14:07 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+06:14:07 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+06:14:07 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+06:14:07 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+06:14:07 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+06:14:07 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+06:14:07 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+06:14:07 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+06:14:07 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+06:14:07 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+06:14:07 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+06:14:07 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+06:14:07 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+06:14:07 [Crew] cycle 15 finished: 7 queued, 7 safe, 0 need a human
+06:14:07 [Crew] heartbeat: cycle 15 done at 2026-12-21T06:14:07.028Z; 0 active job(s), 8 tracked
+06:14:07 [Crew] sleeping 15 minute(s) until the next cycle
+06:29:07 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+06:29:12 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+06:29:12 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+06:29:12 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+06:29:12 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+06:29:12 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+06:29:12 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+06:29:12 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+06:29:12 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+06:29:12 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+06:29:12 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+06:29:12 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+06:29:12 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+06:29:12 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+06:29:12 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+06:29:12 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+06:29:12 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+06:29:12 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+06:29:12 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+06:29:12 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+06:29:12 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+06:29:12 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+06:29:12 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+06:29:12 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+06:29:12 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+06:29:12 [Crew] cycle 16 finished: 7 queued, 7 safe, 0 need a human
+06:29:12 [Crew] heartbeat: cycle 16 done at 2026-12-21T06:29:12.940Z; 0 active job(s), 8 tracked
+06:29:12 [Crew] sleeping 15 minute(s) until the next cycle
+06:44:13 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+06:44:19 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+06:44:19 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+06:44:19 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+06:44:19 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+06:44:19 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+06:44:19 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+06:44:19 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+06:44:19 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+06:44:19 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+06:44:19 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+06:44:19 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+06:44:19 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+06:44:19 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+06:44:19 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+06:44:19 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+06:44:19 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+06:44:19 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+06:44:19 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+06:44:19 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+06:44:19 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+06:44:19 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+06:44:19 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+06:44:19 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+06:44:19 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+06:44:19 [Crew] cycle 17 finished: 7 queued, 7 safe, 0 need a human
+06:44:19 [Crew] heartbeat: cycle 17 done at 2026-12-21T06:44:19.108Z; 0 active job(s), 8 tracked
+06:44:19 [Crew] sleeping 15 minute(s) until the next cycle
+06:59:19 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+06:59:24 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+06:59:24 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+06:59:24 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+06:59:24 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+06:59:24 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+06:59:24 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+06:59:24 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+06:59:24 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+06:59:24 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+06:59:24 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+06:59:24 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+06:59:24 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+06:59:24 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+06:59:24 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+06:59:24 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+06:59:24 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+06:59:24 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+06:59:24 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+06:59:24 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+06:59:24 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+06:59:24 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+06:59:24 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+06:59:24 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+06:59:24 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+06:59:24 [Crew] cycle 18 finished: 7 queued, 7 safe, 0 need a human
+06:59:24 [Crew] heartbeat: cycle 18 done at 2026-12-21T06:59:24.955Z; 0 active job(s), 8 tracked
+06:59:24 [Crew] sleeping 15 minute(s) until the next cycle
+07:14:25 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+07:14:31 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+07:14:31 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+07:14:31 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+07:14:31 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+07:14:31 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+07:14:31 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+07:14:31 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+07:14:31 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+07:14:31 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+07:14:31 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+07:14:31 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+07:14:31 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+07:14:31 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+07:14:31 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+07:14:31 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+07:14:31 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+07:14:31 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+07:14:31 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+07:14:31 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+07:14:31 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+07:14:31 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+07:14:31 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+07:14:31 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+07:14:31 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+07:14:31 [Crew] cycle 19 finished: 7 queued, 7 safe, 0 need a human
+07:14:31 [Crew] heartbeat: cycle 19 done at 2026-12-21T07:14:31.129Z; 0 active job(s), 8 tracked
+07:14:31 [Crew] sleeping 15 minute(s) until the next cycle
+07:29:31 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+07:29:36 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+07:29:36 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+07:29:36 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+07:29:36 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+07:29:36 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+07:29:36 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+07:29:36 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+07:29:36 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+07:29:36 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+07:29:36 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+07:29:36 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+07:29:36 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+07:29:36 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+07:29:36 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+07:29:36 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+07:29:36 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+07:29:36 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+07:29:36 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+07:29:36 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+07:29:36 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+07:29:36 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+07:29:36 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+07:29:36 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+07:29:36 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+07:29:36 [Crew] cycle 20 finished: 7 queued, 7 safe, 0 need a human
+07:29:36 [Crew] heartbeat: cycle 20 done at 2026-12-21T07:29:36.917Z; 0 active job(s), 8 tracked
+07:29:36 [Crew] sleeping 15 minute(s) until the next cycle
+07:44:37 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+07:44:42 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+07:44:42 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+07:44:42 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+07:44:42 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+07:44:42 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+07:44:42 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+07:44:42 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+07:44:42 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+07:44:42 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+07:44:42 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+07:44:42 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+07:44:42 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+07:44:42 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+07:44:42 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+07:44:42 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+07:44:42 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+07:44:42 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+07:44:42 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+07:44:42 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+07:44:42 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+07:44:42 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+07:44:42 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+07:44:42 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+07:44:42 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+07:44:42 [Crew] cycle 21 finished: 7 queued, 7 safe, 0 need a human
+07:44:42 [Crew] heartbeat: cycle 21 done at 2026-12-21T07:44:42.854Z; 0 active job(s), 8 tracked
+07:44:42 [Crew] sleeping 15 minute(s) until the next cycle
+07:59:42 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+07:59:48 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+07:59:48 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+07:59:48 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+07:59:48 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+07:59:48 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+07:59:48 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+07:59:48 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+07:59:48 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+07:59:48 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+07:59:48 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+07:59:48 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+07:59:48 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+07:59:48 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+07:59:48 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+07:59:48 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+07:59:48 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+07:59:48 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+07:59:48 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+07:59:48 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+07:59:48 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+07:59:48 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+07:59:48 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+07:59:48 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+07:59:48 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+07:59:48 [Crew] cycle 22 finished: 7 queued, 7 safe, 0 need a human
+07:59:48 [Crew] heartbeat: cycle 22 done at 2026-12-21T07:59:48.809Z; 0 active job(s), 8 tracked
+07:59:48 [Crew] sleeping 15 minute(s) until the next cycle
+08:14:48 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+08:14:54 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+08:14:54 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+08:14:54 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+08:14:54 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+08:14:54 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+08:14:54 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+08:14:54 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+08:14:54 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+08:14:54 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+08:14:54 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+08:14:54 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+08:14:54 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+08:14:54 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+08:14:54 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+08:14:54 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+08:14:54 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+08:14:54 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+08:14:54 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+08:14:54 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+08:14:54 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+08:14:54 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+08:14:54 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+08:14:54 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+08:14:54 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+08:14:54 [Crew] cycle 23 finished: 7 queued, 7 safe, 0 need a human
+08:14:54 [Crew] heartbeat: cycle 23 done at 2026-12-21T08:14:54.577Z; 0 active job(s), 8 tracked
+08:14:54 [Crew] sleeping 15 minute(s) until the next cycle
+08:29:54 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+08:30:00 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+08:30:00 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+08:30:00 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+08:30:00 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+08:30:00 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+08:30:00 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+08:30:00 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+08:30:00 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+08:30:00 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+08:30:00 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+08:30:00 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+08:30:00 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+08:30:00 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+08:30:00 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+08:30:00 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+08:30:00 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+08:30:00 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+08:30:00 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+08:30:00 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+08:30:00 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+08:30:00 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+08:30:00 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+08:30:00 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+08:30:00 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+08:30:00 [Crew] cycle 24 finished: 7 queued, 7 safe, 0 need a human
+08:30:00 [Crew] heartbeat: cycle 24 done at 2026-12-21T08:30:00.396Z; 0 active job(s), 8 tracked
+08:30:00 [Crew] sleeping 15 minute(s) until the next cycle
+08:45:00 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+08:45:01 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+08:45:01 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+08:45:01 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+08:45:01 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+08:45:01 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+08:45:01 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+08:45:01 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+08:45:01 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+08:45:01 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+08:45:01 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+08:45:01 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+08:45:01 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+08:45:01 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+08:45:01 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+08:45:01 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+08:45:01 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+08:45:01 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+08:45:01 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+08:45:01 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+08:45:01 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+08:45:01 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+08:45:01 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+08:45:01 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+08:45:01 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+08:45:01 [Crew] cycle 25 finished: 7 queued, 7 safe, 0 need a human
+08:45:01 [Crew] heartbeat: cycle 25 done at 2026-12-21T08:45:01.576Z; 0 active job(s), 8 tracked
+08:45:01 [Crew] sleeping 15 minute(s) until the next cycle
+09:00:01 [Scout] fetching open issues for favour123457_nightcrew-sonar from SonarQube Cloud
+09:00:07 [Scout] fetched 7 open issue(s): 7 queued, 0 duplicate(s) dropped
+09:00:07 [Triage] AaKOYE3usHYeWLqgvFXR safe: CODE_SMELL MAJOR in src/integrations/github.ts (1 file(s))
+09:00:07 [Triage] AaKOYE30sHYeWLqgvFXT safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+09:00:07 [Triage] AaKOYE37sHYeWLqgvFXU safe: CODE_SMELL MINOR in tests/helpers/fake-remote.ts (1 file(s))
+09:00:07 [Triage] AaKOYE3asHYeWLqgvFXM safe: CODE_SMELL MAJOR in src/state/steps.ts (1 file(s))
+09:00:07 [Triage] AaKOYE18sHYeWLqgvFXL safe: CODE_SMELL MAJOR in src/state/store.ts (1 file(s))
+09:00:07 [Triage] AaKOYE3osHYeWLqgvFXP safe: CODE_SMELL MAJOR in src/integrations/sonar.ts (1 file(s))
+09:00:07 [Triage] AaKOYE30sHYeWLqgvFXS safe: CODE_SMELL MAJOR in src/config.ts (1 file(s))
+09:00:07 [Triage] scored 7 issue(s): 7 safe, 0 need a human
+09:00:07 [Fixer] AaKOYE3usHYeWLqgvFXR: skipped, already fixed on night 2026-12-21
+09:00:07 [Fixer] AaKOYE30sHYeWLqgvFXT: skipped, already fixed on night 2026-12-21
+09:00:07 [Fixer] AaKOYE37sHYeWLqgvFXU: skipped, already fixed on night 2026-12-21
+09:00:07 [Fixer] AaKOYE3asHYeWLqgvFXM: skipped, already fixed on night 2026-12-21
+09:00:07 [Fixer] AaKOYE18sHYeWLqgvFXL: skipped, already discarded on night 2026-12-21: quality gate ERROR on PR #7: new_maintainability_rating 4GT1 (ERROR) (closed PR #7, deleted remote branch night-crew/aakoye18shyewlqgvfxl)
+09:00:07 [Fixer] AaKOYE3osHYeWLqgvFXP: skipped, already fixed on night 2026-12-21
+09:00:07 [Fixer] AaKOYE30sHYeWLqgvFXS: skipped, already fixed on night 2026-12-21
+09:00:07 [Crew] job AaKOYE3usHYeWLqgvFXR already done; skipping
+09:00:07 [Crew] job AaKOYE30sHYeWLqgvFXT already done; skipping
+09:00:07 [Crew] job AaKOYE37sHYeWLqgvFXU already done; skipping
+09:00:07 [Crew] job AaKOYE3asHYeWLqgvFXM already done; skipping
+09:00:07 [Crew] job AaKOYE18sHYeWLqgvFXL already discarded; skipping
+09:00:07 [Crew] job AaKOYE3osHYeWLqgvFXP already done; skipping
+09:00:07 [Crew] job AaKOYE30sHYeWLqgvFXS already done; skipping
+09:00:07 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+09:00:07 [Crew] cycle 26 finished: 7 queued, 7 safe, 0 need a human
+09:00:07 [Crew] heartbeat: cycle 26 done at 2026-12-21T09:00:07.402Z; 0 active job(s), 8 tracked
+09:00:07 [Reporter] wrote morning report to /home/favour/nightcrew-sonar/runs/morning-report.md
+09:00:07 [Reporter] DISCORD_WEBHOOK_URL not set; skipped Discord post
+09:00:07 [Crew] night run 2026-12-21 finished after 26 cycle(s)
+09:00:07 [Crew] morning report: /home/favour/nightcrew-sonar/runs/morning-report.md
